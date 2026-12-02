@@ -1,0 +1,952 @@
+[
+  {
+    "feature": "ROA(C) before interest and depreciation before interest",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3333
+  },
+  {
+    "feature": "ROA(A) before interest and % after tax",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3151
+  },
+  {
+    "feature": "ROA(B) before interest and depreciation after tax",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3160
+  },
+  {
+    "feature": "Operating Gross Margin",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3781
+  },
+  {
+    "feature": "Realized Sales Gross Margin",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3788
+  },
+  {
+    "feature": "Operating Profit Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3376
+  },
+  {
+    "feature": "Pre-tax net Interest Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3789
+  },
+  {
+    "feature": "After-tax net Interest Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3604
+  },
+  {
+    "feature": "Non-industry income and expenditure/revenue",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2551
+  },
+  {
+    "feature": "Continuous interest rate (after tax)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3617
+  },
+  {
+    "feature": "Operating Expense Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9990000000.0,
+    "missing": 0,
+    "unique_values": 2966
+  },
+  {
+    "feature": "Research and development expense rate",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9980000000.0,
+    "missing": 0,
+    "unique_values": 1536
+  },
+  {
+    "feature": "Cash flow rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 5557
+  },
+  {
+    "feature": "Interest-bearing debt interest rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 990000000.0,
+    "missing": 0,
+    "unique_values": 1080
+  },
+  {
+    "feature": "Tax rate (A)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2488
+  },
+  {
+    "feature": "Net Value Per Share (B)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2278
+  },
+  {
+    "feature": "Net Value Per Share (A)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2285
+  },
+  {
+    "feature": "Net Value Per Share (C)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2284
+  },
+  {
+    "feature": "Persistent EPS in the Last Four Seasons",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 1358
+  },
+  {
+    "feature": "Cash Flow Per Share",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 1545
+  },
+  {
+    "feature": "Revenue Per Share (Yuan \u00a5)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 3020000000.0,
+    "missing": 0,
+    "unique_values": 3807
+  },
+  {
+    "feature": "Operating Profit Per Share (Yuan \u00a5)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 1236
+  },
+  {
+    "feature": "Per Share Net profit before tax (Yuan \u00a5)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 1522
+  },
+  {
+    "feature": "Realized Sales Gross Profit Growth Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 5583
+  },
+  {
+    "feature": "Operating Profit Growth Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6249
+  },
+  {
+    "feature": "After-tax Net Profit Growth Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6246
+  },
+  {
+    "feature": "Regular Net Profit Growth Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6253
+  },
+  {
+    "feature": "Continuous Net Profit Growth Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6270
+  },
+  {
+    "feature": "Total Asset Growth Rate",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9990000000.0,
+    "missing": 0,
+    "unique_values": 1751
+  },
+  {
+    "feature": "Net Value Growth Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9330000000.0,
+    "missing": 0,
+    "unique_values": 4502
+  },
+  {
+    "feature": "Total Asset Return Growth Rate Ratio",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2903
+  },
+  {
+    "feature": "Cash Reinvestment %",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3599
+  },
+  {
+    "feature": "Current Ratio",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 2750000000.0,
+    "missing": 0,
+    "unique_values": 6132
+  },
+  {
+    "feature": "Quick Ratio",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9230000000.0,
+    "missing": 0,
+    "unique_values": 6094
+  },
+  {
+    "feature": "Interest Expense Ratio",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3794
+  },
+  {
+    "feature": "Total debt/Total net worth",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9940000000.0,
+    "missing": 0,
+    "unique_values": 5518
+  },
+  {
+    "feature": "Debt ratio %",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 4208
+  },
+  {
+    "feature": "Net worth/Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 4208
+  },
+  {
+    "feature": "Long-term fund suitability ratio (A)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6523
+  },
+  {
+    "feature": "Borrowing dependency",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 4338
+  },
+  {
+    "feature": "Contingent liabilities/Net worth",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 1855
+  },
+  {
+    "feature": "Operating profit/Paid-in capital",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 4423
+  },
+  {
+    "feature": "Net profit before tax/Paid-in capital",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 4785
+  },
+  {
+    "feature": "Inventory and accounts receivable/Net value",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 5289
+  },
+  {
+    "feature": "Total Asset Turnover",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 381
+  },
+  {
+    "feature": "Accounts Receivable Turnover",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9740000000.0,
+    "missing": 0,
+    "unique_values": 1593
+  },
+  {
+    "feature": "Average Collection Days",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9730000000.0,
+    "missing": 0,
+    "unique_values": 5451
+  },
+  {
+    "feature": "Inventory Turnover Rate (times)",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9990000000.0,
+    "missing": 0,
+    "unique_values": 2397
+  },
+  {
+    "feature": "Fixed Assets Turnover Frequency",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9990000000.0,
+    "missing": 0,
+    "unique_values": 2451
+  },
+  {
+    "feature": "Net Worth Turnover Rate (times)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 741
+  },
+  {
+    "feature": "Revenue per person",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 8810000000.0,
+    "missing": 0,
+    "unique_values": 5667
+  },
+  {
+    "feature": "Operating profit per person",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 3023
+  },
+  {
+    "feature": "Allocation rate per person",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9570000000.0,
+    "missing": 0,
+    "unique_values": 6768
+  },
+  {
+    "feature": "Working Capital to Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Quick Assets/Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Current Assets/Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Cash/Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Quick Assets/Current Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 8820000000.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Cash/Current Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9650000000.0,
+    "missing": 0,
+    "unique_values": 6816
+  },
+  {
+    "feature": "Current Liability to Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Operating Funds to Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Inventory/Working Capital",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6593
+  },
+  {
+    "feature": "Inventory/Current Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9910000000.0,
+    "missing": 0,
+    "unique_values": 6590
+  },
+  {
+    "feature": "Current Liabilities/Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6627
+  },
+  {
+    "feature": "Working Capital/Equity",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Current Liabilities/Equity",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Long-term Liability to Current Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9540000000.0,
+    "missing": 0,
+    "unique_values": 4249
+  },
+  {
+    "feature": "Retained Earnings to Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Total income/Total expense",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Total expense/Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Current Asset Turnover Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 10000000000.0,
+    "missing": 0,
+    "unique_values": 6261
+  },
+  {
+    "feature": "Quick Asset Turnover Rate",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 10000000000.0,
+    "missing": 0,
+    "unique_values": 5377
+  },
+  {
+    "feature": "Working capitcal Turnover Rate",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Cash Turnover Rate",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 10000000000.0,
+    "missing": 0,
+    "unique_values": 4023
+  },
+  {
+    "feature": "Cash Flow to Sales",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Fixed Assets to Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 8320000000.0,
+    "missing": 0,
+    "unique_values": 6814
+  },
+  {
+    "feature": "Current Liability to Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6627
+  },
+  {
+    "feature": "Current Liability to Equity",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Equity to Long-term Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 4251
+  },
+  {
+    "feature": "Cash Flow to Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Cash Flow to Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "CFO to Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Cash Flow to Equity",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Current Liability to Current Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Liability-Assets Flag",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 2
+  },
+  {
+    "feature": "Net Income to Total Assets",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Total assets to GNP price",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 9820000000.0,
+    "missing": 0,
+    "unique_values": 6818
+  },
+  {
+    "feature": "No-credit Interval",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Gross Profit to Sales",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6816
+  },
+  {
+    "feature": "Net Income to Stockholder's Equity",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Liability to Equity",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  },
+  {
+    "feature": "Degree of Financial Leverage (DFL)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6240
+  },
+  {
+    "feature": "Interest Coverage Ratio (Interest expense to EBIT)",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6240
+  },
+  {
+    "feature": "Net Income Flag",
+    "official_type": "Integer",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 1.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 1
+  },
+  {
+    "feature": "Equity to Liability",
+    "official_type": "Continuous",
+    "official_description": null,
+    "official_units": null,
+    "observed_min": 0.0,
+    "observed_max": 1.0,
+    "missing": 0,
+    "unique_values": 6819
+  }
+]

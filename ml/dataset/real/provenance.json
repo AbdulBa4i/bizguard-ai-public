@@ -1,0 +1,25 @@
+{
+  "official_source": "https://archive.ics.uci.edu/dataset/572/taiwanese+bankruptcy+prediction",
+  "download_url": "https://archive.ics.uci.edu/static/public/572/taiwanese%2Bbankruptcy%2Bprediction.zip",
+  "doi": "10.24432/C5004D",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "verified_on": "2026-10-07",
+  "files": {
+    "official_metadata.json": "b6d894c8110403d775eb42d52c523b133e0a101cc7a7e603927063403662ce28",
+    "input_contract.json": "21ed3e2e26ac473716760cd9c452226aac956e386eb48f789ef7bb85038c4539",
+    "uci_572_original.zip": "c346f5ad2618cb198e7ed8306cf2f31fe3bb2ec60acdbbe1736788d50f269aac",
+    "data.csv": "67bf2e7c75490f7ad3f76bbce57d49cdc25967cdab607527b94f944863fa14d8"
+  },
+  "rows": 6819,
+  "predictors": 95,
+  "target": "Bankrupt?",
+  "target_counts": {
+    "0": 6599,
+    "1": 220
+  },
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_inputs": 0,
+  "changes": "Original ZIP and CSV preserved byte-for-byte; inference/training trim header whitespace only. Target unchanged."
+}

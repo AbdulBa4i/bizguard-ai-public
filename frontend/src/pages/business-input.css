@@ -1,0 +1,324 @@
+.business-input-page {
+  max-width: 1360px;
+  color: var(--dash-ink);
+  font-size: 14px;
+}
+
+.main-content .business-input-intro h1 {
+  max-width: 20ch;
+  color: var(--dash-ink);
+  font: 400 clamp(32px, 4.3vw, 60px) / 1.04 var(--font-heading) !important;
+  letter-spacing: -.047em;
+}
+
+.business-input-intro p {
+  max-width: 63ch;
+  margin-top: 14px;
+  color: var(--dash-subtle);
+}
+
+.business-input-import {
+  margin-top: 20px;
+}
+
+.business-input-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.business-input-import p:not(:empty),
+.business-input-import select,
+.business-input-import [type="file"],
+.business-input-import [id$="-panel"] {
+  margin-top: 10px;
+}
+
+.business-input-import p {
+  overflow-wrap: anywhere;
+}
+
+.business-input-import .table-scroll {
+  margin-block: 10px;
+}
+
+.business-input-import [type="file"] {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 12px;
+  color: inherit;
+  font: inherit;
+}
+
+.business-input-import label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 650;
+}
+
+.business-input-import-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0 18px;
+  margin-block: 12px;
+}
+
+.business-input-import-values > div {
+  padding-block: 8px;
+  border-top: 1px solid var(--dash-rule);
+  overflow-wrap: anywhere;
+}
+
+.business-input-import-values dd {
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.business-input-presets {
+  margin-block: 32px 36px;
+}
+
+.main-content .business-input-presets h2 {
+  margin-bottom: 9px;
+  font: 400 22px var(--font-heading);
+}
+
+.business-input-preset-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--dash-rule);
+}
+
+.business-input-preset-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 14px 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.business-input-preset-list button + button {
+  border-inline-start: 1px solid var(--dash-rule);
+}
+
+.business-input-preset-list button:is(:hover, [aria-pressed="true"]) {
+  background: var(--dash-paper);
+}
+
+.business-input-preset-list span {
+  color: var(--dash-subtle);
+  font-size: 12px;
+}
+
+.business-input-preset-list .business-input-preset-action {
+  margin-top: auto;
+  padding-top: 5px;
+  color: var(--dash-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.business-input-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .49fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.business-input-group {
+  min-width: 0;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+
+.business-input-group legend {
+  width: 100%;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--dash-rule);
+  font: 400 24px var(--font-heading);
+  letter-spacing: -.025em;
+}
+
+.business-input-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  margin-top: 13px;
+}
+
+.business-input-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.business-input-page .business-input-field .form-control {
+  min-height: var(--control-height);
+  padding: 9px 11px;
+  border: 1px solid var(--dash-light-rule);
+  border-radius: 4px;
+  background: var(--dash-paper);
+  color: var(--dash-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: calc(var(--header-height) + 14px);
+}
+
+.business-input-field p {
+  margin-top: 4px;
+  color: var(--dash-subtle);
+  font-size: 12px;
+}
+
+.business-input-field .business-input-field-error {
+  color: var(--danger-text);
+  font-weight: 650;
+}
+
+.business-input-page .business-input-field .form-control[aria-invalid="true"] {
+  border-color: var(--danger-text);
+}
+
+.business-input-feedback {
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  border-inline-start: 3px solid var(--danger-text);
+  background: var(--dash-paper);
+  color: var(--danger-text);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.business-input-submit {
+  padding-top: 18px;
+  border-top: 1px solid var(--dash-rule);
+}
+
+.business-input-cta {
+  display: inline-flex;
+  min-height: 46px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 17px;
+  border-radius: 4px;
+  background: var(--dash-coral);
+  color: var(--dash-dark);
+  font: inherit;
+  font-weight: 750;
+}
+
+.business-input-cta:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.business-input-submit > p:last-child {
+  margin-top: 9px;
+  color: var(--dash-subtle);
+  font-size: 12px;
+}
+
+.business-input-ratios {
+  padding: 23px 20px 19px;
+  background: var(--dash-ink);
+  color: var(--dash-canvas);
+  border-radius: 4px;
+}
+
+.main-content .business-input-ratios h2 {
+  font: 400 26px var(--font-heading);
+  letter-spacing: -.03em;
+}
+
+.business-input-ratios p {
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.business-input-ratios dl {
+  margin-block: 15px 0;
+}
+
+.business-input-ratios dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  padding-block: 10px;
+  border-top: 1px solid var(--dash-light-rule);
+}
+
+.business-input-ratios dt {
+  font-size: 13px;
+}
+
+.business-input-ratios small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.business-input-ratios dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.business-input-ratios details {
+  border-top: 1px solid var(--dash-light-rule);
+}
+
+.business-input-ratios summary {
+  cursor: pointer;
+  padding-block: 11px 4px;
+  font-size: 13px;
+}
+
+.business-input-page :focus-visible {
+  outline: 2px solid var(--dash-dark);
+  outline-offset: 3px;
+}
+
+.business-input-ratios :focus-visible {
+  outline-color: var(--dash-canvas);
+}
+
+@media (max-width: 1060px) {
+  .business-input-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .business-input-ratios {
+    width: min(100%, 580px);
+  }
+}
+
+@media (max-width: 580px) {
+  .business-input-page .business-input-field .form-control {
+    font-size: 16px;
+  }
+
+  .business-input-preset-list,
+  .business-input-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .business-input-preset-list button + button {
+    border-inline-start: 0;
+    border-top: 1px solid var(--dash-rule);
+  }
+
+  .business-input-cta {
+    width: 100%;
+  }
+}

@@ -1,0 +1,18 @@
+# Local environments and private data
+.venv/
+.runtime/
+backend/venv/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+# Trusted generated model artifacts may be distributed, but never upload private datasets.

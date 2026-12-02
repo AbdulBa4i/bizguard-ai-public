@@ -1,0 +1,662 @@
+/* ==========================================================================
+   BIZGUARD AI - MODERN DESIGN SYSTEM & STYLESHEET
+   ========================================================================== */
+
+/* Shared palette and scale. Dashboard names are aliases for its section styles. */
+:root {
+  --bg-page: #F3ECE9;
+  --bg-card: #FAF6F3;
+  --bg-subtle: #F6F0ED;
+  --primary: #234E4B;
+  --primary-hover: #1E4542;
+  --primary-light: #E8EFEB;
+  --primary-glow: transparent;
+  --accent: #EC6745;
+  --secondary: var(--primary);
+  --secondary-light: #122A28;
+  --text-main: var(--primary);
+  --text-muted: #435F5B;
+  --text-secondary: var(--text-muted);
+  --text-light: var(--text-muted);
+  --muted-decoration: #748783;
+  --border-color: #B8C2BB;
+  --control-border: #62827D;
+  --border-focus: var(--secondary-light);
+  --disabled-bg: #EBE5E1;
+  --disabled-text: #586761;
+
+  --success: #25845A;
+  --success-text: #1D6848;
+  --success-light: #EAF5EF;
+  --success-border: #C1DFCE;
+  --warning: #B7791F;
+  --warning-text: #805312;
+  --warning-light: #FAF3E6;
+  --warning-border: #E7D6B6;
+  --danger: #C44747;
+  --danger-text: #A73232;
+  --danger-light: #FBEEEE;
+  --danger-border: #EBC8C8;
+  --info: #526D64;
+  --info-text: var(--text-muted);
+  --info-light: var(--primary-light);
+
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-numeric: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --type-body: 14px;
+  --type-meta: 12px;
+  --type-page: clamp(30px, 3.1vw, 44px);
+  --type-section: clamp(21px, 2vw, 26px);
+  --line-body: 1.55;
+  --line-heading: 1.12;
+  --weight-medium: 600;
+  --weight-strong: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --content-max: 1280px;
+  --page-gutter: clamp(24px, 3.33vw, 48px);
+  --content-width: min(var(--content-max), calc(100% - 2 * var(--page-gutter)));
+  --header-height: 68px;
+  --control-height: 44px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --shadow-sm: 0 1px 2px rgb(18 42 40 / 5%);
+  --shadow-md: 0 6px 18px rgb(18 42 40 / 8%);
+  --shadow-lg: var(--shadow-md);
+  --shadow-xl: var(--shadow-md);
+
+  --dash-canvas: var(--bg-page);
+  --dash-ink: var(--primary);
+  --dash-coral: var(--accent);
+  --dash-dark: var(--secondary-light);
+  --dash-hero-tone: var(--primary-hover);
+  --dash-subtle: var(--text-muted);
+  --dash-rule: var(--border-color);
+  --dash-paper: var(--bg-card);
+  --dash-light-rule: var(--control-border);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: var(--line-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS
+   ========================================================================== */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+.page-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* ==========================================================================
+   CARDS & GRIDS
+   ========================================================================== */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* ==========================================================================
+   STAT / KPI CARD
+   ========================================================================== */
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card .stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card .stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--secondary);
+  margin: 4px 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.stat-card .stat-sub {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ==========================================================================
+   RISK & HEALTH GAUGES
+   ========================================================================== */
+
+.risk-dial-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.risk-level-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-top: 12px;
+}
+
+.tag-green {
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.tag-yellow {
+  background: var(--warning-light);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.tag-red {
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+/* ==========================================================================
+   SHAP WATERFALL & BAR VISUALS
+   ========================================================================== */
+
+.shap-chart-wrapper {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shap-bar-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 90px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  transition: background 0.15s;
+}
+
+.shap-bar-row:hover {
+  background: #f1f5f9;
+}
+
+.shap-label-col {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shap-track {
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 7px;
+  position: relative;
+  overflow: hidden;
+}
+
+.shap-fill-risk {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  background: var(--danger);
+  border-radius: 0 7px 7px 0;
+}
+
+.shap-fill-mitigate {
+  position: absolute;
+  right: 50%;
+  height: 100%;
+  background: var(--success);
+  border-radius: 7px 0 0 7px;
+}
+
+.shap-center-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #94a3b8;
+  z-index: 2;
+}
+
+.shap-val-col {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.shap-val-risk {
+  color: #dc2626;
+}
+
+.shap-val-mitigate {
+  color: #16a34a;
+}
+
+/* ==========================================================================
+   RECOMMENDATION CARDS
+   ========================================================================== */
+
+.rec-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  background: white;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  border-left: 5px solid #cbd5e1;
+}
+
+.rec-card.priority-HIGH {
+  border-left-color: #ef4444;
+  background: #fffafa;
+}
+
+.rec-card.priority-MEDIUM {
+  border-left-color: #f59e0b;
+  background: #fffdfa;
+}
+
+.rec-card.priority-LOW {
+  border-left-color: #10b981;
+  background: #fafdfa;
+}
+
+.rec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.rec-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.rec-steps {
+  margin: 14px 0;
+  padding-left: 20px;
+}
+
+.rec-steps li {
+  font-size: 13.5px;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.rec-impact {
+  background: rgba(0,0,0,0.03);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   FORM INPUTS & TABS
+   ========================================================================== */
+
+.input-field-group {
+  margin-bottom: 18px;
+}
+
+.input-field-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.input-field-group .help-text {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.form-control {
+  width: 100%;
+}
+
+.tabs-header {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+}
+
+.tab-btn:hover {
+  color: var(--primary);
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background: var(--primary-light);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PRESET BADGES
+   ========================================================================== */
+
+.preset-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.preset-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.preset-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.data-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* ==========================================================================
+   SLIDER (WHAT-IF SIMULATOR)
+   ========================================================================== */
+
+.slider-group {
+  margin-bottom: 20px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.slider-control {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #cbd5e1;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.slider-control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   PRINT / PDF AUDIT STYLES
+   ========================================================================== */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .no-print, button {
+    display: none !important;
+  }
+  .page-wrapper {
+    max-width: 100%;
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .shap-bar-row {
+    grid-template-columns: 140px 1fr 70px;
+  }
+}
+
+.provenance-banner { padding: 12px 24px; background: #eff6ff; color: #1e40af; font-size: 13px; border-bottom: 1px solid #bfdbfe; overflow-wrap: anywhere; }
+.error-banner { padding: 14px 24px; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; margin: 12px 0; }
+.error-banner button { margin-left: 12px; padding: 6px 10px; }
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .responsive-grid > *, .login-layout > * { min-width: 0; }
+.card-header { flex-wrap: wrap; gap: 12px; }
+.card-title, .rec-title { overflow-wrap: anywhere; }
+.report-document { overflow-x: auto; }
+.curve-chart { display: block; width: 100%; max-width: 520px; height: auto; }
+@media (max-width: 900px) {
+  .responsive-grid, .login-layout { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .page-wrapper { padding: 24px 16px 40px; }
+  .report-document { padding: 24px 16px !important; }
+  .tabs-header { flex-wrap: wrap; }
+  .shap-bar-row { grid-template-columns: 1fr 70px; gap: 8px; }
+  .shap-label-col { grid-column: 1 / -1; white-space: normal; }
+  .feature-ranking-row { grid-template-columns: 24px minmax(0, 1fr) 64px !important; }
+  .feature-ranking-row > div { grid-column: 2 / 4; grid-row: 2; }
+  .feature-ranking-row > span:last-child { grid-column: 3; grid-row: 1; }
+  h1 { font-size: 30px !important; overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .card { padding: 18px; }
+  .shap-chart-wrapper > div:first-child { flex-wrap: wrap; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print {
+  .report-document { break-inside: auto; padding: 0 !important; border: 0; overflow: visible; }
+  .report-document table { font-size: 10px; }
+  .report-document th, .report-document td { padding: 6px; }
+  thead { display: table-header-group; }
+  tr, .rec-card, .report-recommendation { break-inside: avoid; }
+  .main-content > .provenance-banner, .error-banner { display: none; }
+}
+
+button.preset-card { text-align: left; font: inherit; }
+.research-workspace { max-width: 1280px; margin: auto; padding: 24px; overflow-wrap: anywhere; }
+.research-workspace .card, .research-workspace > p { margin-bottom: 20px; }
+.research-workspace p { margin: 8px 0 16px; }
+.research-workspace li { margin-left: 24px; }
+.research-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+.research-fields { padding: 16px 0; border-bottom: 1px solid var(--border-color); margin-bottom: 16px; }
+.research-fields summary { cursor: pointer; font-weight: 700; margin-bottom: 16px; }
+.research-workspace label { display: block; font-weight: 600; margin-top: 12px; }
+.research-workspace input { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; }
+.research-workspace small { color: var(--text-muted); }
+.research-workspace pre { overflow-x: auto; }
+.research-workspace .stat-value { font-size: 28px; }
+.table-scroll { overflow-x: auto; }
+.research-source a { color: var(--primary); text-decoration: underline; }
+@media print { .mode-selector, .research-tabs, .research-source { display:none; } .research-workspace { padding:0; } .research-report { break-inside:auto; } }

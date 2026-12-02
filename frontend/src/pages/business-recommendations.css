@@ -1,0 +1,45 @@
+.rec-fields {
+  min-width: 0;
+  border: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.rec-fields label { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.rec-workspace form > button { margin-top: 10px; }
+.rec-filter .rec-fields { grid-template-columns: repeat(2, minmax(0, 260px)); margin-top: 12px; }
+.analytics-kpis.rec-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rec-overview > p + p { margin-top: 6px; }
+.rec-overview-details, .rec-assessment { margin-top: 10px; }
+.rec-assessment { border-top: 1px solid #638680; padding-top: 9px; }
+.rec-assessment button { margin-top: 7px; }
+.rec-cards { margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rec-cards article { min-width: 0; border: 1px solid var(--analytics-rule); border-radius: 8px; padding: 13px; background: #eef5ef; }
+.rec-cards header, .rec-alerts summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rec-cards header { color: var(--analytics-muted); font-size: .85rem; }
+.rec-cards article > :is(h3,p,details), .rec-evidence > :is(p,dl) { margin-top: 7px; }
+.rec-workspace summary { cursor: pointer; }
+.rec-cards summary { font-weight: 600; }
+.rec-priority {
+  padding: 2px 7px; border-radius: 4px; font-size: .8rem; font-weight: 700; white-space: nowrap;
+  background: var(--info-light); color: var(--info-text);
+}
+.rec-priority[data-priority="High"] { background: var(--danger-light); color: var(--danger-text); }
+.rec-priority[data-priority="Medium"] { background: var(--warning-light); color: var(--warning-text); }
+.rec-alerts, .rec-history { list-style: none; padding: 0; }
+.rec-alerts li { padding: 9px 11px; border: 1px solid var(--analytics-rule); border-left: 3px solid var(--warning); border-radius: 5px; }
+.rec-alerts li + li { margin-top: 7px; }
+.rec-alerts summary strong::before { content: '▸'; margin-right: 7px; }
+.rec-alerts details[open] summary strong::before { content: '▾'; }
+.rec-history li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  border-top: 1px solid var(--analytics-rule); padding: 9px 0; }
+.rec-evidence dl, .rec-overview-details dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.rec-overview-details dl { margin-top: 8px; }
+.rec-evidence dt, .rec-overview-details dt { font-size: .85rem; }
+.rec-evidence dd, .rec-overview-details dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .rec-fields, .rec-cards { grid-template-columns: 1fr; }
+  .analytics-kpis.rec-kpis { grid-template-columns: 1fr; }
+}

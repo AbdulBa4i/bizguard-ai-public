@@ -1,0 +1,1014 @@
+{
+  "templates": [
+    {
+      "ref": {
+        "id": "restaurant",
+        "version": 1
+      },
+      "name": "Restaurant / Food",
+      "kpis": [
+        {
+          "id": "F01",
+          "version": 1,
+          "name": "Total net sales",
+          "industry": "restaurant",
+          "definition_and_operands": "sum eligible POS/ledger sales less discounts, returns and sales tax",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Reconcile settlements, include one source per channel, mark missing trading days",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F02",
+          "version": 1,
+          "name": "Food cost",
+          "industry": "restaurant",
+          "definition_and_operands": "opening food stock + net food purchases − closing food stock + signed approved adjustments",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Same valuation, complete inventory counts and classification; use separate reported expense series if supplied",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F03",
+          "version": 1,
+          "name": "Beverage cost",
+          "industry": "restaurant",
+          "definition_and_operands": "opening beverage stock + net beverage purchases − closing stock + approved adjustments",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "NA if no beverage operation, independent from food",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F04",
+          "version": 1,
+          "name": "Labour cost",
+          "industry": "restaurant",
+          "definition_and_operands": "eligible wages + employer costs + approved temporary labour",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Define employer cost and accrual period, exclude duplicate invoices",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F05",
+          "version": 1,
+          "name": "Rent",
+          "industry": "restaurant",
+          "definition_and_operands": "supplied recognized premises rent",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "NA with no lease obligation under specified scope; distinguish rent from lease financing",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F06",
+          "version": 1,
+          "name": "Operating expenses",
+          "industry": "restaurant",
+          "definition_and_operands": "canonical `opex`",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Exclude COGS and avoid counting rent/labour twice",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F07",
+          "version": 1,
+          "name": "Food cost percentage",
+          "industry": "restaurant",
+          "definition_and_operands": "100 × F02 / net eligible food sales",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Match food mix, valuation and discounts",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "F08",
+          "version": 1,
+          "name": "Labour cost percentage",
+          "industry": "restaurant",
+          "definition_and_operands": "100 × F04 / F01",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Align labor across scoped sites and channels",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "F09",
+          "version": 1,
+          "name": "Prime cost",
+          "industry": "restaurant",
+          "definition_and_operands": "F02 + applicable F03 + F04",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Omit F03 only if explicitly NA. Avoid labor already embedded in cost.",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "F10",
+          "version": 1,
+          "name": "Average order value",
+          "industry": "restaurant",
+          "definition_and_operands": "net eligible completed-order sales / completed order count",
+          "unit_and_period": "currency/order / P",
+          "applicability_and_limits": "Matching order-level tax, discount and refunds; distinct guest covers",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "F11",
+          "version": 1,
+          "name": "Table turnover",
+          "industry": "restaurant",
+          "definition_and_operands": "occupied table-service events / sum available table-service slots",
+          "unit_and_period": "turns per table per service slot / P",
+          "applicability_and_limits": "One denominator unit per table per defined service slot; NA for takeaway-only",
+          "category": "DIAGNOSTIC",
+          "review_candidate": false
+        },
+        {
+          "id": "F12",
+          "version": 1,
+          "name": "Revenue per available seat",
+          "industry": "restaurant",
+          "definition_and_operands": "net dine-in sales / sum available seat-days",
+          "unit_and_period": "currency/seat-day / P",
+          "applicability_and_limits": "Skip closure days with verified calendar; NA without dine-in",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "F13",
+          "version": 1,
+          "name": "Waste percentage",
+          "industry": "restaurant",
+          "definition_and_operands": "100 × measured discarded food weight / measured comparable food inputs in weight",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Same mass units/scope; unavailable if measured waste covers only some stations",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "F14",
+          "version": 1,
+          "name": "Sales trend",
+          "industry": "restaurant",
+          "definition_and_operands": "ordered F01 across contiguous like periods; change 100 × (current − comparable prior) / comparable prior",
+          "unit_and_period": "currency series and % / P comparisons",
+          "applicability_and_limits": "Mark breaks for site, seasonality, currency or partial period",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        }
+      ],
+      "context_and_dashboard": "Capture channel, site, service mode, tax/discount policy, ledger food and beverage accounts, paid labor, rent, POS closed orders, separately counted table turns and waste measurements. Dashboard groups are Sales, Cost, On-premise utilization and Waste. Warn on incomplete trading days, double-counted charges, unmatched stock periods and absent capacity.",
+      "dashboard_sections": [
+        "Sales",
+        "Cost",
+        "On-premise utilization",
+        "Waste"
+      ]
+    },
+    {
+      "ref": {
+        "id": "ecommerce",
+        "version": 1
+      },
+      "name": "E-commerce",
+      "kpis": [
+        {
+          "id": "E01",
+          "version": 1,
+          "name": "Gross merchandise value",
+          "industry": "ecommerce",
+          "definition_and_operands": "sum eligible merchandise line values at placement, scoped to declared pre-discount convention, excluding tax/shipping",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Includes orders later returned under this convention; separate from recognized revenue",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "E02",
+          "version": 1,
+          "name": "Net sales",
+          "industry": "ecommerce",
+          "definition_and_operands": "recognized merchandise sales before adjustments − discounts − recognized returns/refunds counted once",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Define tax, shipping and timing policy; retain cancellations treatment",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "E03",
+          "version": 1,
+          "name": "Orders",
+          "industry": "ecommerce",
+          "definition_and_operands": "distinct eligible completed order count",
+          "unit_and_period": "orders / P",
+          "applicability_and_limits": "Deduplicated source, excludes cancellations",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "E04",
+          "version": 1,
+          "name": "Average order value",
+          "industry": "ecommerce",
+          "definition_and_operands": "assigned net merchandise sales for eligible completed orders / E03",
+          "unit_and_period": "currency/order / P",
+          "applicability_and_limits": "Comparable numerator population; refund reporting lag may make this unavailable",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "E05",
+          "version": 1,
+          "name": "Customer acquisition cost",
+          "industry": "ecommerce",
+          "definition_and_operands": "attributed acquisition spend / distinct first-time acquired customers",
+          "unit_and_period": "currency/customer / P or cohort",
+          "applicability_and_limits": "Same window and attribution rules, zero buyers gives unavailable",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "E06",
+          "version": 1,
+          "name": "Customer lifetime value evidence",
+          "industry": "ecommerce",
+          "definition_and_operands": "sum realized net contribution (net sales − allocated variable costs) over fixed observed horizon H / original cohort size",
+          "unit_and_period": "currency/customer over H / matured cohort",
+          "applicability_and_limits": "Report as observed H contribution, full lifetime value unavailable pending longer horizon and validation; no extrapolation",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "E07",
+          "version": 1,
+          "name": "Return rate",
+          "industry": "ecommerce",
+          "definition_and_operands": "100 × returned eligible units / shipped units",
+          "unit_and_period": "% / matured shipment cohort",
+          "applicability_and_limits": "Allow zero only with complete follow-up; count each unit once",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "E08",
+          "version": 1,
+          "name": "Refund rate",
+          "industry": "ecommerce",
+          "definition_and_operands": "100 × refunded merchandise amount / originally captured eligible merchandise amount",
+          "unit_and_period": "% / matured paid-order cohort",
+          "applicability_and_limits": "Reflect partial refunds consistently; account for reversals",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "E09",
+          "version": 1,
+          "name": "Gross margin",
+          "industry": "ecommerce",
+          "definition_and_operands": "100 × (E02 − COGS) / E02",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Same recognition and valuation, no GMV denominator",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "E10",
+          "version": 1,
+          "name": "Advertising expenditure",
+          "industry": "ecommerce",
+          "definition_and_operands": "sum in-scope recognized platform spend and attributable fees",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "No duplicate invoices or attribution lines. Zero only when verified",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "E11",
+          "version": 1,
+          "name": "Conversion rate",
+          "industry": "ecommerce",
+          "definition_and_operands": "100 × eligible sessions with a qualifying completed order / eligible sessions",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Session population, bot filtering, channel tag and look-forward window pinned",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "E12",
+          "version": 1,
+          "name": "Fulfilment costs",
+          "industry": "ecommerce",
+          "definition_and_operands": "sum recognized pick, pack, shipping and fulfillment charges net of approved credits",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Specify handling of inbound costs and exclude duplicated COGS",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "E13",
+          "version": 1,
+          "name": "Inventory turnover",
+          "industry": "ecommerce",
+          "definition_and_operands": "COGS / ((opening inventory + closing inventory)/2)",
+          "unit_and_period": "turns / P",
+          "applicability_and_limits": "Same costing and scope, NA when business owns no inventory",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        }
+      ],
+      "context_and_dashboard": "Capture merchant versus marketplace role, channel, tax and refund policy, order cohorts, attributable ad spend, conversion sessions and stock/cost sources. Groups are Trading, Acquisition, Returns and Fulfilment. Warn for unresolved reconciliation, immature returns and missing attribution.",
+      "dashboard_sections": [
+        "Trading",
+        "Acquisition",
+        "Returns",
+        "Fulfilment"
+      ]
+    },
+    {
+      "ref": {
+        "id": "retail",
+        "version": 1
+      },
+      "name": "Retail / Local Shop",
+      "kpis": [
+        {
+          "id": "R01",
+          "version": 1,
+          "name": "Total net sales",
+          "industry": "retail",
+          "definition_and_operands": "sum eligible gross sales − discounts − returns excluding tax",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Reconcile POS and ledger, same store coverage",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "R02",
+          "version": 1,
+          "name": "Cost of goods sold",
+          "industry": "retail",
+          "definition_and_operands": "opening stock + net purchases − closing stock + signed approved adjustments, or reported scoped `cogs` selected by policy",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Same costing, no duplicate shrinkage treatment",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "R03",
+          "version": 1,
+          "name": "Gross margin",
+          "industry": "retail",
+          "definition_and_operands": "100 × (R01 − R02) / R01",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Matched period and cost scope",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "R04",
+          "version": 1,
+          "name": "Inventory value",
+          "industry": "retail",
+          "definition_and_operands": "sum closing eligible quantities × unit costs",
+          "unit_and_period": "currency / snapshot",
+          "applicability_and_limits": "Same valuation basis, include complete owned stock only",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "R05",
+          "version": 1,
+          "name": "Inventory turnover",
+          "industry": "retail",
+          "definition_and_operands": "R02 / ((opening inventory + closing inventory)/2)",
+          "unit_and_period": "turns / P",
+          "applicability_and_limits": "Opening and closing use same valuation and perimeter",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "R06",
+          "version": 1,
+          "name": "Stockout frequency",
+          "industry": "retail",
+          "definition_and_operands": "100 × stocked-range item-days with zero sellable quantity / eligible item-days",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Listing and closures policy pinned. Missing stock snapshot stays missing",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "R07",
+          "version": 1,
+          "name": "Dead stock",
+          "industry": "retail",
+          "definition_and_operands": "sum closing units at cost for items with no eligible sale during configured lookback",
+          "unit_and_period": "currency / snapshot with complete lookback",
+          "applicability_and_limits": "Retailer approves aging window and slow-stock exemptions. New SKU without a complete window unavailable.",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "R08",
+          "version": 1,
+          "name": "Average transaction value",
+          "industry": "retail",
+          "definition_and_operands": "eligible net transaction sales / distinct eligible transaction count",
+          "unit_and_period": "currency/transaction / P",
+          "applicability_and_limits": "Consistent returns convention and channel",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "R09",
+          "version": 1,
+          "name": "Sales per square foot",
+          "industry": "retail",
+          "definition_and_operands": "eligible in-store net sales / time-weighted open selling square feet",
+          "unit_and_period": "currency/ft² / P",
+          "applicability_and_limits": "Explicit area required, exact approved area conversion. Online-only NA",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "R10",
+          "version": 1,
+          "name": "Shrinkage",
+          "industry": "retail",
+          "definition_and_operands": "100 × (book stock at cost − count stock at cost) / book stock at cost",
+          "unit_and_period": "% / inventory count snapshot",
+          "applicability_and_limits": "Reconcile stock movement to same timestamp. Gains are signed exceptions",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "R11",
+          "version": 1,
+          "name": "Operating expenses",
+          "industry": "retail",
+          "definition_and_operands": "canonical `opex`",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Cost scope separates COGS from expenses",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        }
+      ],
+      "context_and_dashboard": "Capture store, trading calendar, POS transactions, stock counts, comparable stocked item-days and selling floor area. Dashboard groups are Trading, Margin, Stock and Productivity. Warn for unexplained movement, missing store days and counts too stale to measure shrinkage.",
+      "dashboard_sections": [
+        "Trading",
+        "Margin",
+        "Stock",
+        "Productivity"
+      ]
+    },
+    {
+      "ref": {
+        "id": "saas",
+        "version": 1
+      },
+      "name": "SaaS / Software",
+      "kpis": [
+        {
+          "id": "S01",
+          "version": 1,
+          "name": "Monthly recurring revenue (MRR)",
+          "industry": "saas",
+          "definition_and_operands": "sum eligible recurring contract price / months covered per billing term",
+          "unit_and_period": "currency/month / snapshot",
+          "applicability_and_limits": "Normalize active contracts; exclude one-time services and tax. Document discounts and FX",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "S02",
+          "version": 1,
+          "name": "Annual recurring revenue (ARR)",
+          "industry": "saas",
+          "definition_and_operands": "12 × S01",
+          "unit_and_period": "currency/year annualized / same snapshot",
+          "applicability_and_limits": "Annualized run rate under unchanged contracts, distinct from recognized annual revenue or forecast",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "S03",
+          "version": 1,
+          "name": "MRR growth",
+          "industry": "saas",
+          "definition_and_operands": "100 × (closing MRR − prior closing MRR) / prior closing MRR",
+          "unit_and_period": "% / M",
+          "applicability_and_limits": "Same definitions and currency basis at adjoining closes",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S04",
+          "version": 1,
+          "name": "Customer churn",
+          "industry": "saas",
+          "definition_and_operands": "100 × opening paying customers lost / opening paying customers",
+          "unit_and_period": "% / M opening cohort",
+          "applicability_and_limits": "Exclude new signups; joined customer identity must be consistent",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S05",
+          "version": 1,
+          "name": "Gross revenue churn",
+          "industry": "saas",
+          "definition_and_operands": "100 × (opening-cohort lost MRR + contractions) / opening MRR",
+          "unit_and_period": "% / M opening cohort",
+          "applicability_and_limits": "Expansion excluded, loss components non-overlapping",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S06",
+          "version": 1,
+          "name": "Customer acquisition cost",
+          "industry": "saas",
+          "definition_and_operands": "attributed acquisition spend / new eligible paying customers",
+          "unit_and_period": "currency/customer / M or cohort",
+          "applicability_and_limits": "Pinned attribution and cohort; unavailable for zero acquisition",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S07",
+          "version": 1,
+          "name": "Customer lifetime value evidence",
+          "industry": "saas",
+          "definition_and_operands": "sum realized net cohort gross contribution during fixed observed H / original paying customers",
+          "unit_and_period": "currency/customer over H / matured cohort",
+          "applicability_and_limits": "Realized horizon variant only. Lifetime estimate unavailable without validated horizon and churn assumptions",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "S08",
+          "version": 1,
+          "name": "Gross margin",
+          "industry": "saas",
+          "definition_and_operands": "100 × (recognized revenue − compatible COGS) / recognized revenue",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Hosting, support and service allocations documented",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S09",
+          "version": 1,
+          "name": "Monthly net burn",
+          "industry": "saas",
+          "definition_and_operands": "eligible cash outflows − eligible cash inflows under approved operating cash policy",
+          "unit_and_period": "currency/month / M",
+          "applicability_and_limits": "Retain signed cash generation. Financing flows excluded from operating burn",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S10",
+          "version": 1,
+          "name": "Runway sensitivity",
+          "industry": "saas",
+          "definition_and_operands": "unrestricted closing cash / mean signed net operating burn over a specified contiguous monthly window, only when that mean is positive",
+          "unit_and_period": "months / snapshot plus trailing M window",
+          "applicability_and_limits": "No result for nonpositive mean burn or negative cash. Constant burn assumption, no forecast",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S11",
+          "version": 1,
+          "name": "Net revenue retention",
+          "industry": "saas",
+          "definition_and_operands": "100 × (opening MRR + expansion − contraction − churned MRR) / opening MRR",
+          "unit_and_period": "% / M opening cohort",
+          "applicability_and_limits": "Complete original cohort and consistent currency, excludes new MRR",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "S12",
+          "version": 1,
+          "name": "Operating expenses",
+          "industry": "saas",
+          "definition_and_operands": "canonical `opex`",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Non-COGS operating expense scope with documented allocation",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        }
+      ],
+      "context_and_dashboard": "Capture recurring contract terms, opening cohorts, expansions, contractions, cancellations, recognized revenue, acquisition costs and cash movements. Dashboard groups are Recurring, Retention, Acquisition and Cash. Warn on missing opening cohorts, currency/billing mismatches and cash burn coverage.",
+      "dashboard_sections": [
+        "Recurring",
+        "Retention",
+        "Acquisition",
+        "Cash"
+      ]
+    },
+    {
+      "ref": {
+        "id": "manufacturing",
+        "version": 1
+      },
+      "name": "Manufacturing",
+      "kpis": [
+        {
+          "id": "M01",
+          "version": 1,
+          "name": "Production volume",
+          "industry": "manufacturing",
+          "definition_and_operands": "sum completed units at the declared stage",
+          "unit_and_period": "units / P",
+          "applicability_and_limits": "Same SKU/unit or approved equivalent-unit factors; avoid rework double count",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "M02",
+          "version": 1,
+          "name": "Planned production capacity",
+          "industry": "manufacturing",
+          "definition_and_operands": "sum scheduled productive hours × approved standard units/hour by compatible resource",
+          "unit_and_period": "units / P",
+          "applicability_and_limits": "Define bottleneck and planned exclusions. Do not sum parallel stage capacities for the same throughput",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "M03",
+          "version": 1,
+          "name": "Capacity utilization",
+          "industry": "manufacturing",
+          "definition_and_operands": "100 × comparable M01 / M02",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Above 100 is possible versus plan and prompts data review. Same plant/stage",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M04",
+          "version": 1,
+          "name": "Raw material costs",
+          "industry": "manufacturing",
+          "definition_and_operands": "sum consumed direct materials at defined valuation",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Purchases and consumption are distinct",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "M05",
+          "version": 1,
+          "name": "Labour costs",
+          "industry": "manufacturing",
+          "definition_and_operands": "sum direct production labour costs attributable to defined stage",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Define burdens and exclude amounts already assigned as overhead",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "M06",
+          "version": 1,
+          "name": "Manufacturing overhead",
+          "industry": "manufacturing",
+          "definition_and_operands": "sum overhead allocated under the declared method",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Show allocation basis/version, separate period expenses",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "M07",
+          "version": 1,
+          "name": "Unit production cost",
+          "industry": "manufacturing",
+          "definition_and_operands": "(M04 + M05 + M06 + opening WIP cost − closing WIP cost) / good completed equivalent units",
+          "unit_and_period": "currency/unit / P",
+          "applicability_and_limits": "Document allocation and comparable stage; no result for missing WIP or zero output",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M08",
+          "version": 1,
+          "name": "Defect rate",
+          "industry": "manufacturing",
+          "definition_and_operands": "100 × unique defective inspected units / eligible inspected units",
+          "unit_and_period": "% / P or lot cohort",
+          "applicability_and_limits": "Measured sample coverage, multiple defects per unit counted once",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M09",
+          "version": 1,
+          "name": "Scrap rate",
+          "industry": "manufacturing",
+          "definition_and_operands": "100 × scrapped eligible input weight / total compatible input weight",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Same stage and material, no blending with count-based defect rate",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M10",
+          "version": 1,
+          "name": "Inventory turnover",
+          "industry": "manufacturing",
+          "definition_and_operands": "compatible COGS / average opening and closing eligible inventory at cost",
+          "unit_and_period": "turns / P",
+          "applicability_and_limits": "Document raw, WIP and finished-goods perimeter",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M11",
+          "version": 1,
+          "name": "Downtime",
+          "industry": "manufacturing",
+          "definition_and_operands": "sum union of qualifying unavailable interval hours per scoped asset",
+          "unit_and_period": "asset-hours / P",
+          "applicability_and_limits": "Avoid double counting overlapping intervals; report planned/unplanned definition",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M12",
+          "version": 1,
+          "name": "Order fulfilment",
+          "industry": "manufacturing",
+          "definition_and_operands": "100 × orders due in cohort fulfilled in full by promised cutoff / eligible orders due",
+          "unit_and_period": "% / matured due-date cohort",
+          "applicability_and_limits": "Version promise dates, define exclusions and partial fulfilment",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "M13",
+          "version": 1,
+          "name": "Operating margin",
+          "industry": "manufacturing",
+          "definition_and_operands": "100 × canonical `operating_profit` / canonical `revenue`",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Reported or qualified derived profit identified explicitly",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        }
+      ],
+      "context_and_dashboard": "Capture product/stage, plant, standard units, planned capacity assumptions, shift hours, materials, labour, overhead, quality and promised orders. Dashboard groups are Throughput, Cost, Quality and Delivery. Warn on mixed units, capacity definition drift, incomplete lot coverage or order-cohort maturity.",
+      "dashboard_sections": [
+        "Throughput",
+        "Cost",
+        "Quality",
+        "Delivery"
+      ]
+    },
+    {
+      "ref": {
+        "id": "services",
+        "version": 1
+      },
+      "name": "Services",
+      "kpis": [
+        {
+          "id": "V01",
+          "version": 1,
+          "name": "Service revenue",
+          "industry": "services",
+          "definition_and_operands": "sum eligible earned service revenue",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Scope excludes pass-through charges when specified. Bookings and collections separate",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "V02",
+          "version": 1,
+          "name": "Project revenue",
+          "industry": "services",
+          "definition_and_operands": "sum eligible earned revenue attributed to selected project",
+          "unit_and_period": "currency/project / P",
+          "applicability_and_limits": "Needs traceable recognition and attribution; projectless retainers can be NA",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "V03",
+          "version": 1,
+          "name": "Billable hours",
+          "industry": "services",
+          "definition_and_operands": "sum eligible billable delivery hours",
+          "unit_and_period": "hours / P",
+          "applicability_and_limits": "Approved timesheets and duplicate checks; NA under incompatible billing arrangements",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "V04",
+          "version": 1,
+          "name": "Available working hours",
+          "industry": "services",
+          "definition_and_operands": "sum scheduled eligible hours less agreed leave/exclusions",
+          "unit_and_period": "hours / P",
+          "applicability_and_limits": "Same staffing perimeter and contractor rules as V03",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "V05",
+          "version": 1,
+          "name": "Utilization",
+          "industry": "services",
+          "definition_and_operands": "100 × V03 / V04",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Same capacity baseline, distinguish training and downtime",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "V06",
+          "version": 1,
+          "name": "Revenue per employee",
+          "industry": "services",
+          "definition_and_operands": "V01 / average eligible paid FTE for P",
+          "unit_and_period": "currency/FTE / P",
+          "applicability_and_limits": "Time-weighted FTE with explicit contractor inclusion policy",
+          "category": "DESCRIPTIVE",
+          "review_candidate": false
+        },
+        {
+          "id": "V07",
+          "version": 1,
+          "name": "Labour costs",
+          "industry": "services",
+          "definition_and_operands": "sum recognized eligible staff costs and approved delivery contractors",
+          "unit_and_period": "currency / P",
+          "applicability_and_limits": "Specify benefits and distinguish direct from indirect",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "V08",
+          "version": 1,
+          "name": "Project profitability",
+          "industry": "services",
+          "definition_and_operands": "V02 − traceable direct project cost − approved allocated overhead",
+          "unit_and_period": "currency/project / P",
+          "applicability_and_limits": "Pin cost scope, no claim of full cost when only direct costs supplied",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "V09",
+          "version": 1,
+          "name": "Client concentration",
+          "industry": "services",
+          "definition_and_operands": "100 × revenue from largest eligible client / total eligible client-attributed revenue",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Full client coverage and consistent attribution. Internal IDs only",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "V10",
+          "version": 1,
+          "name": "Receivables",
+          "industry": "services",
+          "definition_and_operands": "sum eligible outstanding trade invoices net of defined credits/allowances",
+          "unit_and_period": "currency / snapshot",
+          "applicability_and_limits": "Snapshot scope and date, avoid substituting signed bookings",
+          "category": "DESCRIPTIVE",
+          "review_candidate": true
+        },
+        {
+          "id": "V11",
+          "version": 1,
+          "name": "Average collection period (DSO proxy)",
+          "industry": "services",
+          "definition_and_operands": "actual days in P × ((opening trade AR + closing trade AR)/2) / net credit sales in P",
+          "unit_and_period": "days / P",
+          "applicability_and_limits": "Same scope and allowance policy. NA for cash-only. Proxy differs from measured invoice-to-payment time",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        },
+        {
+          "id": "V12",
+          "version": 1,
+          "name": "Operating margin",
+          "industry": "services",
+          "definition_and_operands": "100 × canonical `operating_profit` / canonical `revenue`",
+          "unit_and_period": "% / P",
+          "applicability_and_limits": "Accounting definition pinned, not monthly total net cash flow",
+          "category": "DIAGNOSTIC",
+          "review_candidate": true
+        }
+      ],
+      "context_and_dashboard": "Capture service/project perimeter, billing model, time records, resourcing/FTE policy, delivery costs, client codes, credit sales and invoice aging. Dashboard groups are Delivery, Profitability and Receivables. Warn on incomplete timesheets, incompatible FTE basis and concentration from incomplete client coverage.",
+      "dashboard_sections": [
+        "Delivery",
+        "Profitability",
+        "Receivables"
+      ]
+    }
+  ],
+  "shared_kpis": [
+    {
+      "id": "gross_profit",
+      "version": 1,
+      "name": "Gross profit",
+      "industry": null,
+      "definition_and_operands": "reported `gross_profit` or a separate derived `revenue − cogs`",
+      "unit_and_period": "currency/full period; choose source policy, comparable recognized flows",
+      "applicability_and_limits": "currency/full period; choose source policy, comparable recognized flows",
+      "category": "DESCRIPTIVE",
+      "review_candidate": true
+    },
+    {
+      "id": "operating_profit",
+      "version": 1,
+      "name": "Operating profit",
+      "industry": null,
+      "definition_and_operands": "reported `operating_profit` or derived `gross_profit − opex` where those components exhaust the agreed operating scope",
+      "unit_and_period": "currency/full period; do not silently infer from incomplete ledger",
+      "applicability_and_limits": "currency/full period; do not silently infer from incomplete ledger",
+      "category": "DESCRIPTIVE",
+      "review_candidate": true
+    },
+    {
+      "id": "equity_cross_check",
+      "version": 1,
+      "name": "Equity cross-check",
+      "industry": null,
+      "definition_and_operands": "`total_assets − total_liabilities` compared with reported `equity`",
+      "unit_and_period": "currency/closing snapshot; warn on basis/scope mismatch rather than replacing a reported value",
+      "applicability_and_limits": "currency/closing snapshot; warn on basis/scope mismatch rather than replacing a reported value",
+      "category": "DIAGNOSTIC",
+      "review_candidate": true
+    },
+    {
+      "id": "net_margin",
+      "version": 1,
+      "name": "Net margin",
+      "industry": null,
+      "definition_and_operands": "`100 × net_profit / revenue`",
+      "unit_and_period": "%/full period with positive recognized revenue and aligned scope",
+      "applicability_and_limits": "%/full period with positive recognized revenue and aligned scope",
+      "category": "DIAGNOSTIC",
+      "review_candidate": true
+    },
+    {
+      "id": "working_capital",
+      "version": 1,
+      "name": "Working capital",
+      "industry": null,
+      "definition_and_operands": "`current_assets − current_liabilities`",
+      "unit_and_period": "currency/same close; both measured classifications required",
+      "applicability_and_limits": "currency/same close; both measured classifications required",
+      "category": "DIAGNOSTIC",
+      "review_candidate": true
+    },
+    {
+      "id": "current_ratio",
+      "version": 1,
+      "name": "Current ratio",
+      "industry": null,
+      "definition_and_operands": "`current_assets / current_liabilities`",
+      "unit_and_period": "multiple/same close with positive current liabilities; zero yields unavailable with reason",
+      "applicability_and_limits": "multiple/same close with positive current liabilities; zero yields unavailable with reason",
+      "category": "DIAGNOSTIC",
+      "review_candidate": true
+    },
+    {
+      "id": "debt_service_coverage",
+      "version": 1,
+      "name": "Debt service coverage",
+      "industry": null,
+      "definition_and_operands": "`cash_flow_operations / (debt_principal_due + debt_interest_due)`",
+      "unit_and_period": "multiple/full period with compatible obligations and positive sum. Show definition as project cash coverage. NA where no applicable obligations",
+      "applicability_and_limits": "multiple/full period with compatible obligations and positive sum. Show definition as project cash coverage. NA where no applicable obligations",
+      "category": "DIAGNOSTIC",
+      "review_candidate": true
+    },
+    {
+      "id": "revenue_trend",
+      "version": 1,
+      "name": "Revenue trend",
+      "industry": null,
+      "definition_and_operands": "ordered comparable `revenue` observations; change `100 × (current − prior) / prior` for positive prior",
+      "unit_and_period": "money series and %/aligned complete periods. Season-aware comparison selected by policy. Keep gaps visible",
+      "applicability_and_limits": "money series and %/aligned complete periods. Season-aware comparison selected by policy. Keep gaps visible",
+      "category": "DESCRIPTIVE",
+      "review_candidate": true
+    }
+  ]
+}
