@@ -1,16 +1,60 @@
-# BizGuard AI
+# BizGuard AI | Explaining business risk
 
-AI-Based Early Business Failure Prediction and Preventive Decision Support Using XGBoost and Explainable AI for Financial and Operational Data Analysis.
+[**Try the model explorer**](https://abdulba4i.github.io/bizguard-ai-public/) · [Model results](#research-results) · [Run the full application](#install-and-run) · [API guide](docs/explorer.md)
 
-BizGuard AI is an academic decision-support application. The React and TypeScript interface calls a FastAPI backend. The backend validates inputs, runs saved XGBoost models, explains model behavior with SHAP, and stores private records in SQLite.
+How many bankruptcies can a classifier catch before the review queue becomes too large? My final-year engineering project explores that trade-off and shows how individual inputs affect an XGBoost score.
 
-| Workflow | Inputs and outputs |
-| --- | --- |
-| Synthetic Demonstration Mode | Financial and operational form inputs or a one-record USD assessment CSV yield a demonstration score, Health Score, SHAP factors and review suggestions. What-If changes are a sensitivity exercise. |
-| Real Data Mode | The 95 source fields from UCI Taiwanese Bankruptcy Prediction feed the saved research pipeline. It uses 94 predictors, a saved calibration mapping and a fixed classification threshold. |
-| Future Insights | Dated monthly financial observations support reconciliation, trends and readiness checks. Separate transaction CSV workflows support analytics, forecast evaluation on eligible transaction data, recommendations and executive reports. |
+**Abdul Bari Siddiqua** · [GitHub](https://github.com/AbdulBa4i)
 
-Authentication and server-side owner checks protect private records. Accounts, sessions and analysis history use the primary SQLite store. Future Insights monthly observations use a separate SQLite store. Transaction forecasts concern sales and transactions and have their own documented data requirements.
+## Try two experiments
+
+1. **Synthetic scenario.** Select **Try a downturn**. Cash flow, working capital and annual sales growth fall together. The score rises from 7.78 to 33.98 out of 100. Reset the example and move one slider at a time to see how the largest SHAP contributions change.
+2. **Research results.** Switch from the validation-selected cutoff to 50%. The review queue shrinks from 85 records to 22, but the model misses 17 more bankruptcies.
+
+![Synthetic downturn with a score of 33.98 and the five largest SHAP contributions](docs/scenario.png)
+
+The explorer runs entirely in your browser. It uses 3,705 precomputed combinations of fictional inputs and aggregate counts from a separate historical study. The synthetic score has no validated probability interpretation. Neither experiment establishes how a business decision would change an outcome.
+
+## Research results
+
+The [UCI Taiwanese Bankruptcy Prediction dataset](ml/dataset/real/ATTRIBUTION.md) contains 6,819 records from 1999–2009. Only 44 of the 1,364 test cases were positive. Predicting no bankruptcies would score 96.8% accuracy and miss every positive case. That is why the comparison emphasizes average precision and recall.
+
+| Model | Average precision | ROC AUC | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| XGBoost | 0.550 | 0.957 | 37.6% | 72.7% | 0.496 |
+| Logistic regression | 0.332 | 0.929 | 26.1% | 65.9% | 0.374 |
+
+Each model uses its own validation-selected threshold. For XGBoost, the following counts show the cost of changing the cutoff on the same test set.
+
+| Cutoff | True positives | False positives | False negatives | True negatives |
+| --- | ---: | ---: | ---: | ---: |
+| 14.89% | 32 | 53 | 12 | 1,267 |
+| 50% | 15 | 7 | 29 | 1,313 |
+
+![Research view showing the selected threshold and confusion matrix](docs/research.png)
+
+**Evaluation design.** A stratified split with seed 42 assigned 4,091 records to training, 1,364 to validation and 1,364 to testing. Training data determined which constant field to exclude. Out-of-fold training predictions supported calibration. Validation determined the model settings and the cutoff that maximized F2 at a minimum precision of 20%. This random split cannot establish performance on future years. The source provides no fixed prediction horizon.
+
+[Training code](ml/train_real_model.py) · [Saved results](ml/saved_models/real/evaluation_metrics.json) · [Verification script](scripts/build_showcase.py)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React and TypeScript] --> API[FastAPI]
+    API --> A[Synthetic feature engineering]
+    API --> B[UCI input validation]
+    A --> C[Synthetic XGBoost]
+    B --> D[Research XGBoost]
+    C --> E[SHAP explanations]
+    D --> E
+    API --> F[(Local SQLite records)]
+    C --> G[Offline export]
+    D --> G
+    G --> H[Static model explorer]
+```
+
+The full application supports local accounts, saved assessments, CSV imports, scenario comparisons and PDF reports. A separate transaction workflow evaluates sales forecasts. Only the static explorer is deployed to GitHub Pages.
 
 ## Install and run
 
@@ -31,14 +75,12 @@ Start the Vite development server by omitting `--production`. The loopback produ
 
 Open the loopback URL printed by the launcher. Use a built-in synthetic sample to inspect a model result and its explanation. To save a case, create a local test account and import an assessment CSV using the template in Business Input. Confirm the import to populate the form, then run the analysis. Examine a SHAP contributor, review the associated recommendation, and print the report to verify its inputs. For transaction analytics, download the separate transaction template. Keep test account and business data local.
 
-## Research methodology and limits
-
-The research experiment uses a seed-42 stratified split with 4,091 training, 1,364 validation and 1,364 test records. On the held-out set, XGBoost reached average precision 0.550, compared with 0.332 for Logistic Regression. At the saved threshold of about 14.89%, the XGBoost confusion matrix had 1,267 true negatives, 53 false positives, 12 false negatives and 32 true positives. SHAP contributions explain the raw model margin. Calibration maps that margin to the reported score.
-
-The UCI source describes historical Taiwanese company data from 1999–2009. The published fields do not establish a prospective failure horizon or a conversion from ordinary financial statements. The synthetic score has no validated real-world probability interpretation. Monthly readiness thresholds screen record coverage. Predictive accuracy and the effectiveness of business recommendations require separate evidence. See the [dataset attribution](ml/dataset/real/ATTRIBUTION.md) and the [saved research metrics](ml/saved_models/real/evaluation_metrics.json).
+## Application tests
 
 ```bash
 .venv/bin/python -B tests/run_nontraining.py
 npm --prefix frontend test
 npm --prefix frontend run build
 ```
+
+The [release manifest](PUBLIC_RELEASE_FILE_MANIFEST.md) and [security audit](PUBLIC_RELEASE_SECURITY_AUDIT.md) describe the [initial public snapshot](https://github.com/AbdulBa4i/bizguard-ai-public/tree/0e546d0641e7921f8df5c7cc9a28972d5c593b7b).

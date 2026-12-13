@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BizGuard AI | Model explorer</title>
+<link rel="stylesheet" href="style.css">
+<header><b><span>↗</span> BizGuard AI</b><a href="https://github.com/AbdulBa4i/bizguard-ai-public">Source code ↗</a></header>
+<main>
+<nav><button aria-pressed="true" data-panel="demo">Synthetic scenario</button><button aria-pressed="false" data-panel="study">Research results</button></nav>
+<section id="demo">
+<h1>What moves a risk score?</h1>
+<p>Change three inputs for a fictional business with $500,000 in annual revenue. Compare the result with the starting case.</p>
+<div class="layout">
+<article>
+<small>Scenario inputs</small>
+<label for="cash">Operating cash flow <output id="cf"></output></label>
+<input id="cash" type="range" min="-60" max="120" step="10" value="10">
+<label for="capital">Working capital <output id="wc"></output></label>
+<input id="capital" type="range" min="-90" max="120" step="15" value="-15">
+<label for="growth">Annual sales growth <output id="gr"></output></label>
+<input id="growth" type="range" min="-30" max="30" step="5" value="-10">
+<div class="actions"><button id="stress">Try a downturn</button><button id="reset">Reset</button></div>
+</article>
+<article class="dark">
+<small>Synthetic model score · out of 100</small>
+<div aria-live="polite"><strong id="score"></strong><span id="delta"></span></div>
+<small>Top SHAP contributions</small>
+<div id="factors"></div>
+<div class="legend">← Lower score <span>Higher score →</span></div>
+</article></div>
+<p class="note">The score is an uncalibrated model output on synthetic data. Bars show contributions to the raw XGBoost margin, in log-odds. They describe the model’s behavior, not cause and effect.</p>
+<details><summary>How the demo works</summary>
+<p>Each combination retrieves a precomputed score and TreeSHAP contributions from the saved synthetic model. The browser holds 3,705 scenarios. Ten other raw inputs stay fixed and nine derived features are recalculated for each case. The five largest absolute contributions are shown. The score scale is independent of the research thresholds.</p>
+<a href="https://github.com/AbdulBa4i/bizguard-ai-public/blob/main/scripts/build_showcase.py">Inspect the inputs and calculations</a></details>
+</section>
+<section id="study" hidden>
+<h1>Which cases get flagged?</h1>
+<p>A separate XGBoost model evaluated 1,364 historical company records. Only 44 were labeled bankrupt. Switch the cutoff to see how many cases the model missed.</p>
+<nav><button data-cut="0" aria-pressed="true">14.89% · Selected on validation</button><button data-cut="1" aria-pressed="false">50% · Comparison</button></nav>
+<div class="layout" aria-live="polite">
+<article><small>Test set · 1,364 records</small>
+<table><caption>Confusion matrix</caption><thead><tr><th>Actual label</th><th>Flagged</th><th>Unflagged</th></tr></thead>
+<tbody><tr><th>Bankrupt</th><td id="tp"></td><td id="fn"></td></tr><tr><th>Other</th><td id="fp"></td><td id="tn"></td></tr></tbody></table>
+<p id="summary"></p></article>
+<article class="dark"><small>Recall · bankruptcies detected</small><div><strong id="recall"></strong></div>
+<small>Precision · flags that were correct</small><div><strong id="precision"></strong></div>
+<p id="explain"></p></article></div>
+<p class="note">The cutoff maximized validation F2 with at least 20% precision. The split was random and stratified. These historical results do not establish future performance or a prediction horizon.</p>
+<a href="https://doi.org/10.24432/C5004D">UCI Taiwanese Bankruptcy Prediction</a> · Taiwan Economic Journal, 1999–2009 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+</section>
+<footer>Academic project by <a href="https://github.com/AbdulBa4i">Abdul Bari Siddiqua</a> · For educational use only</footer>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</html>
