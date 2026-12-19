@@ -4,12 +4,12 @@
 
 How many bankruptcies can a classifier catch before the review queue becomes too large? My final-year engineering project explores that trade-off and shows how individual inputs affect an XGBoost score.
 
-**Abdul Bari Siddiqua** · [GitHub](https://github.com/AbdulBa4i)
+[Watch the walkthrough](https://raw.githubusercontent.com/AbdulBa4i/abdulba4i/main/assets/bizguard.mp4)
 
 ## Try two experiments
 
 1. **Synthetic scenario.** Select **Try a downturn**. Cash flow, working capital and annual sales growth fall together. The score rises from 7.78 to 33.98 out of 100. Reset the example and move one slider at a time to see how the largest SHAP contributions change.
-2. **Research results.** Switch from the validation-selected cutoff to 50%. The review queue shrinks from 85 records to 22, but the model misses 17 more bankruptcies.
+2. **Research results.** Switch from the validation-selected cutoff to 50%. The review queue shrinks from 85 records to 22, but the model misses 17 more bankruptcies. Choose **Download both cutoffs (CSV)** to compare the confusion matrices, review counts, precision and recall in a spreadsheet. The file expresses cutoffs and rates as fractions and contains only aggregate test results.
 
 ![Synthetic downturn with a score of 33.98 and the five largest SHAP contributions](docs/scenario.png)
 

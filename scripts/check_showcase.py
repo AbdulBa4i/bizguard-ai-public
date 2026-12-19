@@ -1,6 +1,7 @@
 """Run with Python Playwright and Chromium installed, from the repository root."""
 from pathlib import Path
 import os
+import csv
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -30,6 +31,19 @@ with sync_playwright() as pw:
             page.screenshot(path='docs/research.png', full_page=True)
         page.click('[data-cut="1"]')
         assert page.inner_text('#tp') == '15' and page.inner_text('#fp') == '7'
+        with page.expect_download() as download:
+            page.click('#export')
+        with download.value.path().open(newline='') as stream:
+            selected, comparison = csv.DictReader(stream)
+        assert float(selected['cutoff']) < float(comparison['cutoff']) == 0.5
+        for row, hits, flagged in [(selected, 32, 85), (comparison, 15, 22)]:
+            assert int(row['flagged']) == flagged
+            assert int(row['true_positives']) == hits
+            assert int(row['false_negatives']) == 44 - hits
+            assert int(row['false_positives']) == flagged - hits
+            assert int(row['true_negatives']) == 1320 - (flagged - hits)
+            assert float(row['precision']) == hits / flagged
+            assert float(row['recall']) == hits / 44
         assert not errors, errors
         page.close()
         print(width, 'passed')

@@ -62,3 +62,16 @@ el('stress').onclick=()=>{controls.forEach(input=>input.value=input.min); update
 el('reset').onclick=()=>{controls.forEach(input=>input.value=input.defaultValue); update();};
 update();
 research(0);
+
+el('export').onclick = () => {
+  const rows = [['cutoff','true_negatives','false_positives','false_negatives','true_positives','flagged','precision','recall']];
+  for (const [cutoff,tn,fp,fn,tp] of data.research) {
+    rows.push([cutoff,tn,fp,fn,tp,tp+fp,tp/(tp+fp),tp/(tp+fn)]);
+  }
+  const csv = rows.map(row => row.join(',')).join('\r\n') + '\r\n';
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  link.download = 'bizguard-uci-test-cutoffs.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
