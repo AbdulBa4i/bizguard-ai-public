@@ -141,6 +141,19 @@ class MachineLearningTests(unittest.TestCase):
         original.pop("matched_conditions")
         self.assertEqual(Recommendation.model_validate(original).matched_conditions, [])
 
+    def test_zero_revenue_and_debt_do_not_trigger_ratio_only_recommendations(self):
+        profile = self.data.model_copy(update={
+            "revenue": 0, "total_debt": 0, "net_profit": 0, "operating_cash_flow": 0,
+        })
+        cards = generate_recommendations(profile, 0, [], [])
+        self.assertFalse(any(r.category in {"Cash Flow & Working Capital", "Cost Optimization & Margin Protection"}
+                             for r in cards))
+        loss = profile.model_copy(update={"net_profit": -10, "operating_cash_flow": -20})
+        evidence = [line for r in generate_recommendations(loss, 0, [], []) for line in r.matched_conditions]
+        self.assertTrue(any(line.startswith("Reported operating cash flow was negative") for line in evidence))
+        self.assertTrue(any(line.startswith("Reported net profit was negative") for line in evidence))
+        self.assertFalse(any("below 10%" in line or "below 2%" in line for line in evidence))
+
 
 if __name__ == "__main__":
     unittest.main()

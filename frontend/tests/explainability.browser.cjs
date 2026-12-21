@@ -35,7 +35,9 @@ async function open(t, email, signup) {
   }
   await page.getByLabel('Email Address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: signup ? /Create Account .* Open Business Inputs/i : /Sign In to Business Inputs/i }).click();
+  await page.getByRole('button', { name: signup ? 'Create Account & Open Explainability' : 'Sign In to Explainability' }).click();
+  await page.getByRole('heading', { name: 'Explainability', exact: true }).waitFor();
+  await clickWorkspacePage(page, 'Business inputs');
   await page.getByRole('heading', { name: inputHeading }).waitFor();
   return page;
 }

@@ -72,7 +72,6 @@ export function BusinessInput({ initialData, setActivePage, onSubmitAnalysis }: 
     try {
       await onSubmitAnalysis(formData);
       setActivePage('prediction');
-      document.getElementById('page-content')?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     } catch (err) {
       setError((err as Error).message);

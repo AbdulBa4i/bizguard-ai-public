@@ -58,7 +58,9 @@ test('navigation exposes Insights only for authenticated users without adding cl
   const props = {activePage:'insights',setActivePage:()=>{},openMode:()=>{},onLogout:()=>{},mode:'research'};
   const signed = renderToStaticMarkup(React.createElement(Navbar,{...props,isAuthenticated:true}));
   const guest = renderToStaticMarkup(React.createElement(Navbar,{...props,isAuthenticated:false}));
-  assert.match(signed,/Future Insights/); assert.ok(!guest.includes('Future Insights'));
+  assert.match(signed,/<button[^>]*>Future Insights<\/button>/);
+  assert.doesNotMatch(guest,/<button[^>]*>Future Insights<\/button>/);
+  assert.match(guest,/<p class="workspace-location">Future Insights<\/p>/);
   assert.match(signed,/aria-current="page"/);
 });
 

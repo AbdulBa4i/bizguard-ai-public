@@ -71,7 +71,9 @@ async function setup(t, email) {
   await page.getByLabel('Full Name').fill('Forecast QA');
   await page.getByLabel('Email Address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: /Create Account .* Open Business Inputs/i }).click();
+  await page.getByRole('button', { name: 'Create Account & Open Predictive Analytics' }).click();
+  await page.getByRole('heading', { name: 'Predictive Analytics', exact: true }).waitFor();
+  await clickWorkspacePage(page, 'Business inputs');
   await page.getByRole('heading', { name: 'Enter Business Financial & Operational Data' }).waitFor();
   return page;
 }

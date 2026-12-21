@@ -221,6 +221,7 @@ def summarize(lines, start=None, end=None, product=None, category=None, region=N
               for name in GRAINS}
     findings = business_findings(
         groups, comparable, reporting_period, comparison, prior_products, current_products,
+        quality["undated_matching_rows"],
     )
     return {
         "metrics": metrics, "quality": quality, "currency": currency, "period": current_period,
@@ -240,9 +241,11 @@ def compare_periods(matching, lines, start, end, currency):
         return None, {}, {}
     current = [line for line in matching if line.day and start <= line.day <= end]
     prior = [line for line in matching if line.day and prior_start <= line.day < start]
-    if not current or not prior or any(
-        line.revenue is None or line.currency != currency for line in (*current, *prior)
-    ):
+    if (len({line.day for line in current}) != span
+            or len({line.day for line in prior}) != span
+            or any(line.day is None for line in matching)):
+        return None, {}, {}
+    if any(line.revenue is None or line.currency != currency for line in (*current, *prior)):
         return None, {}, {}
     totals = [sum(line.revenue for line in rows) for rows in (current, prior)]
     products = []
@@ -259,7 +262,7 @@ def compare_periods(matching, lines, start, end, currency):
     }, products[1], products[0]
 
 
-def business_findings(groups, comparable, window, comparison, prior_products, current_products):
+def business_findings(groups, comparable, window, comparison, prior_products, current_products, undated_rows):
     findings = []
     if not comparable:
         return findings
@@ -289,11 +292,15 @@ def business_findings(groups, comparable, window, comparison, prior_products, cu
                          "period": window, "previous": comparison["previous"],
                          "action": "Review the product's pricing, sales volume and any returns across the two periods."})
 
-    if not window["start"]:
+    if not window["start"] or undated_rows:
         return findings
     start, end = date.fromisoformat(window["start"]), date.fromisoformat(window["end"])
+    observed_days = defaultdict(int)
+    for day in groups["daily"]:
+        observed_days[day.replace(day=1)] += 1
     months = {month: total.revenue for month, total in groups["monthly"].items()
-              if total.count == total.revenue_rows and start <= month and month_end(month) <= end}
+              if total.count == total.revenue_rows and start <= month and month_end(month) <= end
+              and observed_days[month] == month_end(month).day}
     observed = sorted(months)
     recent = observed[-4:]
     if len(recent) == 4 and month_ordinal(recent[-1]) - month_ordinal(recent[0]) == 3:

@@ -8,6 +8,7 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 from urllib.parse import quote
 from unittest.mock import patch
 from sqlalchemy import create_engine, event, inspect
@@ -22,7 +23,7 @@ import main
 import transaction_csv
 from transaction_datasets import ensure_schema
 from auth import COOKIE, SESSION_ACCOUNT_HEADER, SESSION_SECONDS, _attempts
-from database.db import Base, SessionLocal, User, AuthSession, AnalysisRecord, engine
+from database.db import Base, SessionLocal, User, AuthSession, AnalysisRecord, engine, initialize_database
 from database.migrations.transaction_datasets_v1 import upgrade
 from database.transaction_db import TransactionDataset, TransactionRecord
 
@@ -88,6 +89,30 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/auth/logout").status_code, 200)
         self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
         self.assertEqual(self.client.post("/api/auth/login", json={"email": "test@example.org", "password": "wrong"}).status_code, 401)
+
+    def test_signup_session_failure_rolls_back_account_and_preserves_prior_session(self):
+        prior = self.register().json()["id"]
+        registration = {"name": "Second test account", "email": "second@example.test",
+                        "password": token_hex(18)}
+
+        def fail_session_insert(_conn, _cursor, statement, parameters, _context, _many):
+            if statement.startswith("INSERT INTO auth_sessions"):
+                raise OperationalError(statement, parameters, Exception("Injected session-write failure"))
+
+        event.listen(engine, "before_cursor_execute", fail_session_insert)
+        try:
+            failed = self.client.post("/api/auth/signup", json=registration)
+        finally:
+            event.remove(engine, "before_cursor_execute", fail_session_insert)
+
+        self.assertEqual(failed.status_code, 503)
+        with SessionLocal() as db:
+            self.assertIsNone(db.query(User).filter_by(email=registration["email"]).first())
+            self.assertEqual(db.query(AuthSession).filter_by(user_id=prior).count(), 1)
+        self.assertEqual(self.client.get("/api/auth/me").json()["id"], prior)
+        retry = self.client.post("/api/auth/signup", json=registration)
+        self.assertEqual(retry.status_code, 201)
+        self.assertEqual(self.client.get("/api/auth/me").json()["id"], retry.json()["id"])
 
     def test_transaction_analytics_uses_private_persisted_rows_and_reuses_the_record_scan(self):
         self.register()
@@ -343,6 +368,41 @@ class ApiTests(unittest.TestCase):
             finally:
                 legacy.dispose()
 
+    def test_account_database_startup_serializes_legacy_upgrade_and_fresh_creation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for legacy in (True, False):
+                with self.subTest(legacy=legacy):
+                    path = Path(directory) / ('legacy.db' if legacy else 'fresh.db')
+                    database = create_engine(f"sqlite:///{path}")
+                    if legacy:
+                        with database.begin() as connection:
+                            connection.exec_driver_sql("CREATE TABLE analysis_history (id VARCHAR(64) PRIMARY KEY, payload_json TEXT)")
+                            connection.exec_driver_sql("INSERT INTO analysis_history VALUES ('unowned', '{}')")
+                    barrier = Barrier(4)
+
+                    def start():
+                        worker = create_engine(f"sqlite:///{path}")
+                        try:
+                            barrier.wait(timeout=5)
+                            initialize_database(worker)
+                        finally:
+                            worker.dispose()
+
+                    try:
+                        with ThreadPoolExecutor(max_workers=4) as pool:
+                            list(pool.map(lambda _: start(), range(4)))
+                        initialize_database(database)
+                        schema = inspect(database)
+                        self.assertEqual(set(schema.get_table_names()), {"analysis_history", "users", "auth_sessions"})
+                        self.assertTrue({"owner_id", "mode"} <= {c["name"] for c in schema.get_columns("analysis_history")})
+                        self.assertIn("ix_analysis_history_owner_id", {i["name"] for i in schema.get_indexes("analysis_history")})
+                        if legacy:
+                            with database.connect() as connection:
+                                row = connection.exec_driver_sql("SELECT id, owner_id, mode, payload_json FROM analysis_history").one()
+                                self.assertEqual(tuple(row), ("unowned", None, "demonstration", "{}"))
+                    finally:
+                        database.dispose()
+
     def test_history_is_private_and_demo_does_not_write(self):
         self.register()
         self.assertEqual(self.client.get("/api/history").json(), [])
@@ -526,6 +586,31 @@ class ApiTests(unittest.TestCase):
         guest = TestClient(main.app)
         self.assertEqual(guest.post("/api/demo/preset_distressed_sme/simulate", json=request).status_code, 200)
         self.assertEqual(guest.post("/api/demo/preset_distressed_sme/simulate", json=request | {"base_input": self.data | {"revenue": 123}}).status_code, 403)
+
+    def test_what_if_matches_independently_adjusted_inputs_and_explains_zero_revenue(self):
+        self.register()
+        changes = {"base_input": self.data, "debt_change_percent": -20,
+                   "expense_change_percent": -10, "revenue_change_percent": 10, "cash_injection": 10_000}
+        expected = self.data | {
+            "revenue": 4_620_000, "operating_expenses": 4_095_000, "net_profit": 525_000,
+            "total_assets": 3_810_000, "total_liabilities": 2_680_000, "total_debt": 2_080_000,
+            "operating_cash_flow": 530_000, "working_capital": 327_500, "sales_growth_yoy": -9.5,
+        }
+        baseline = self.client.post("/api/predict", json=self.data).json()
+        adjusted = self.client.post("/api/predict", json=expected).json()
+        before = self.client.get("/api/history").json()
+        response = self.client.post("/api/simulate", json=changes)
+        self.assertEqual(response.status_code, 200, response.text)
+        outcome = response.json()
+        self.assertEqual(outcome["original_risk_percent"], baseline["failure_probability_percent"])
+        self.assertEqual(outcome["simulated_risk_percent"], adjusted["failure_probability_percent"])
+        self.assertEqual(outcome["simulated_health_score"], adjusted["health_score"])
+        self.assertEqual(outcome["simulated_ratios"], adjusted["ratios"])
+        self.assertTrue(any("+5 percentage points" in text for text in outcome["key_takeaways"]))
+        self.assertEqual(self.client.get("/api/history").json(), before)
+        zero = self.client.post("/api/simulate", json=changes | {"revenue_change_percent": -100})
+        self.assertEqual(zero.status_code, 200, zero.text)
+        self.assertIn("Adjusted net profit margin is unavailable at zero revenue.", zero.json()["key_takeaways"])
 
     def test_missing_model_and_database_failures_are_explicit(self):
         self.register()

@@ -87,7 +87,7 @@ class BusinessRecommendationTests(unittest.TestCase):
                 "insights": [{"prior_start": "2026-01-01", "prior_end": "2026-01-07",
                               "forecast_start": "2026-01-08", "forecast_end": "2026-01-14", "observed": 100, "percent": 10}],
                 "evaluation": {"final_test": {"mae": 1.0, "count": 7}},
-                "source": {"currency": ""}, "forecast_total": total, "future": [{"date": "2026-01-08"}],
+                "source": {"currency": "", "grain": "daily"}, "forecast_total": total, "future": [{"date": "2026-01-08"}],
             }
 
         later = forecast("later", 120)
@@ -99,6 +99,12 @@ class BusinessRecommendationTests(unittest.TestCase):
         self.assertEqual(len(forecast_cards(later, forecast("earlier", 100, "30d"), date(2026, 1, 8))), 1)
         historic = forecast_cards(later, previous, date(2026, 1, 15))
         self.assertEqual((len(historic), historic[0]["strength"]), (1, "Limited"))
+        later["source"]["grain"] = "weekly"
+        later["insights"][0].update(forecast_start="2026-01-05", forecast_end="2026-01-12",
+                                    prior_start="2025-12-22", prior_end="2025-12-29")
+        weekly = forecast_cards(later, None, date(2026, 1, 15))[0]
+        self.assertEqual(weekly["period"]["end"], "2026-01-18")
+        self.assertEqual(weekly["title"], "Compare the saved projection with recent actuals")
 
     def test_assessment_uses_actual_shap_direction_value_and_selected_context(self):
         assessment = {"id": "owned-id", "timestamp": "2026-01-20T10:00:00+00:00", "company_name": "Selected",

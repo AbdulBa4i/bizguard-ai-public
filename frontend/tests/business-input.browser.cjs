@@ -159,8 +159,9 @@ test('failure feedback preserves the draft and retry sends signed decimals to th
   const result = await (await completed).json();
   assert.deepEqual(result.inputs, expected);
   assert.ok(result.shap_factors.length > 0);
-  await page.getByRole('heading', {name: 'Business Health & Risk Analysis: ' + entity}).waitFor();
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'page-content');
+  const resultHeading = page.getByRole('heading', {name: 'Business Health & Risk Analysis: ' + entity});
+  await resultHeading.waitFor();
+  assert.ok(await resultHeading.evaluate(heading => document.activeElement === heading));
   await capture(page, 'success');
   await page.getByRole('button', {name: 'Edit Parameters'}).click();
   for (const [name, value] of Object.entries(amounts)) {

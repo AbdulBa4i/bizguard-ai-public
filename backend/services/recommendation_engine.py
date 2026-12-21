@@ -51,7 +51,7 @@ def generate_recommendations(
     cash_conditions = []
     if data.operating_cash_flow < 0:
         cash_conditions.append(f"Reported operating cash flow was negative ({data.operating_cash_flow:,} USD).")
-    if cash_to_debt < 10.0:
+    if data.total_debt > 0 and cash_to_debt < 10.0:
         cash_conditions.append(f"Cash flow to debt proxy was below 10% (about {cash_to_debt:.6g}%).")
     if cash_conditions:
         recs.append(Recommendation(
@@ -74,7 +74,7 @@ def generate_recommendations(
     profit_conditions = []
     if data.net_profit < 0:
         profit_conditions.append(f"Reported net profit was negative ({data.net_profit:,} USD).")
-    if profit_margin < 2.0:
+    if data.revenue > 0 and profit_margin < 2.0:
         profit_conditions.append(f"Net profit margin was below 2% (about {profit_margin:.6g}%).")
     if profit_conditions:
         recs.append(Recommendation(

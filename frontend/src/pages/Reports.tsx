@@ -212,8 +212,8 @@ export const Reports: React.FC<ReportsProps> = ({ result, setActivePage }) => {
           <h3 id="report-inputs-title">Appendix A. Inputs used for this assessment</h3>
           <p>Synthetic Demonstration Mode · Model {result.model_version || 'Unavailable for this analysis.'}</p>
           <p>These are the validated values retained with this analysis. Dollar amounts are in USD.
-            Revenue, expenses, profit and operating cash flow cover the latest 12 months.
-            Balance sheet amounts are period-end values.</p>
+            The form requests 12 months of income and cash flow and period-end balance sheet amounts.
+            Reporting dates are unavailable in the retained inputs.</p>
           <table className="data-table" aria-labelledby="report-inputs-title">
             <thead><tr><th scope="col">Input and unit</th><th scope="col">Recorded value</th></tr></thead>
             <tbody>{businessInputGroups.flatMap(group => group.fields.map(field => {

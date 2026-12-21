@@ -30,7 +30,7 @@ function DashboardResults({ data, filters }: { data: TransactionAnalytics; filte
     ['Total transactions', count(m.transactions)],
     ['Average order value', amount(m.average_order_value, currency)],
     ['Total units sold', count(m.units)],
-    ['Revenue growth', percent(m.growth_percent)],
+    ['Recorded revenue change', percent(m.growth_percent)],
     ['Average selling price', amount(m.average_selling_price, currency)],
   ];
   const products = data.breakdowns.product;
@@ -48,8 +48,8 @@ function DashboardResults({ data, filters }: { data: TransactionAnalytics; filte
         <dt>{label}</dt><dd>{value}</dd>
       </div>)}</dl>
       {data.comparison?.growth_percent != null
-        ? <p className="analytics-comparison">Revenue growth compares with {periodText(data.comparison.previous)}.</p>
-        : <p className="analytics-comparison">Growth requires a comparable earlier date range with positive revenue.</p>}
+        ? <p className="analytics-comparison">Recorded revenue compares with {periodText(data.comparison.previous)}. Each day has observations, but export completeness is unverified.</p>
+        : <p className="analytics-comparison">Growth requires observations on every day in both equal-length periods, valid same-currency revenue, no undated matching rows and positive prior revenue.</p>}
       <QualityNotes data={data} dateFiltered={Boolean(filters.start || filters.end)} />
     </section>
 

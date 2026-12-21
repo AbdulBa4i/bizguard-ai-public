@@ -34,7 +34,9 @@ async function signIn(t, account, signup = false) {
   }
   await page.getByLabel('Email Address').fill(account.email);
   await page.getByLabel('Password', { exact: true }).fill(account.password);
-  await page.getByRole('button', { name: signup ? /Create Account .* Open Business Inputs/i : /Sign In to Business Inputs/i }).click();
+  await page.getByRole('button', { name: signup ? 'Create Account & Open Executive Report' : 'Sign In to Executive Report' }).click();
+  await page.getByRole('heading', { name: 'Executive Intelligence Report', exact: true }).waitFor();
+  await clickWorkspacePage(page, 'Business inputs');
   await page.getByRole('heading', { name: /Enter Business Financial & Operational Data/ }).waitFor();
   return page;
 }

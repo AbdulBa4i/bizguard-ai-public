@@ -127,10 +127,11 @@ def signup(data: Registration, request: Request, response: Response):
                     organization=data.organization.strip(), password_hash=password_hash(data.password))
         db.add(user)
         try:
-            db.commit()
+            db.flush()
         except IntegrityError:
             db.rollback()
             raise HTTPException(409, "Account could not be created. Try signing in or use another email.") from None
+        # issue_session commits the new account and session in one transaction.
         issue_session(user.id, request, response, db)
         return public_user(user)
 

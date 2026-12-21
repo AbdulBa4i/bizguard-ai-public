@@ -24,7 +24,7 @@ from transaction_datasets import dataset_session, dataset_view, require_dataset
 from transaction_forecasts import ensure_forecast_schema, verified_artifact, version_details
 
 router = APIRouter(prefix="/api/transactions/datasets", tags=["Business recommendations"])
-RULESET = "business-rules-v1"
+RULESET = "business-rules-v2"
 FIELDS = ("id", "dataset_id", "created_at", "window_days", "window_end", "recommendation_count", "alert_count")
 
 

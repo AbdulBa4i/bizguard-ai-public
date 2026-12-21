@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ShieldCheck } from 'lucide-react';
 import type { ActivePage } from '../types/bizguard';
 import { checkBackendHealth } from '../services/api';
+import { isPrivatePage } from '../navigation';
 
 const analysisLinks = [
   ['dashboard', 'Overview'],
@@ -51,7 +52,7 @@ export function Navbar({
   const showAnalysis = demonstration && (isAuthenticated || guest);
   const dashboard = demonstration && activePage === 'dashboard';
   const authPage = activePage === 'login' || activePage === 'signup';
-  const pageName = activePage === 'insights' && isAuthenticated ? 'Future Insights'
+  const pageName = activePage === 'insights' ? 'Future Insights'
     : activePage === 'analytics' ? 'Business Analytics'
     : activePage === 'forecast' ? 'Predictive Analytics'
     : activePage === 'business-recommendations' ? 'Business Recommendations'
@@ -121,7 +122,7 @@ export function Navbar({
         {isAuthenticated || guest
           ? <button type="button" className="text-button workspace-account"
             onClick={() => choose(onLogout)}>{isAuthenticated ? 'Sign Out' : 'Exit demo'}</button>
-          : !authPage && <button type="button" className="text-button workspace-account"
+          : !authPage && !isPrivatePage(activePage) && <button type="button" className="text-button workspace-account"
             onClick={() => choose(() => setActivePage('login'))}>Sign In</button>}
       </div>
       {dashboard ? <nav className="dashboard-sections" aria-label="Dashboard sections">

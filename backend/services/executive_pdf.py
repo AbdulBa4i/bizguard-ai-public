@@ -17,6 +17,7 @@ from matplotlib.textpath import TextToPath
 from matplotlib.ticker import MaxNLocator, StrMethodFormatter
 
 from services.sales_forecast import MODEL_LABELS
+from services.forecast_series import period_end_text
 
 W, H = 595, 842
 LEFT, RIGHT, BOTTOM = 51, 544, 773
@@ -333,7 +334,7 @@ def summary(doc, data):
     doc.table(("Performance indicator", "Observed value"), [
         ("Total revenue", money(metrics["revenue"], currency)),
         ("Distinct transactions", number(metrics["transactions"])),
-        ("Revenue growth", percent(metrics["growth_percent"])),
+        ("Recorded revenue change", percent(metrics["growth_percent"])),
         ("Average order value", money(metrics["average_order_value"], currency)),
     ], (.56, .44))
     for result in analytics["insights"][:3]:
@@ -344,10 +345,10 @@ def summary(doc, data):
         a = data["assessment"]
         doc.paragraph(f"Separate saved assessment | {a['name']} | {a['risk']} | model score {percent(a['score'])}.")
     for forecast in data["forecasts"][:3]:
-        v, c = forecast["version"], forecast["source"]["currency"]
+        v, source = forecast["version"], forecast["source"]
+        start, end = forecast_window(forecast["future"][0]["date"], forecast["future"][-1]["date"], source["grain"])
         doc.paragraph(f"{TARGETS[v['target']]} forecast ({v['horizon']}) | "
-                      f"{money(forecast['forecast_total'], c)} projected over "
-                      f"{forecast['future'][0]['date']} to {forecast['future'][-1]['date']}.")
+                      f"{money(forecast['forecast_total'], forecast_unit(v, source))} projected over {start} to {end}.")
     if data["recommendations"]:
         cards = data["recommendations"]["recommendations"]
         for card in cards[:3]:
@@ -373,10 +374,11 @@ def financials(doc, data):
         doc.table(("Period", "Recorded revenue"), [
             (dates(a["period"]), money(previous["current_revenue"], currency)),
             (dates(previous["previous"]), money(previous["previous_revenue"], currency)),
-            ("Growth vs preceding period", percent(previous["growth_percent"])),
+            ("Recorded revenue change vs preceding period", percent(previous["growth_percent"])),
         ], (.61, .39))
     else:
-        doc.paragraph("A comparable earlier period is unavailable for this selection.")
+        doc.paragraph("A comparable earlier period is unavailable. Both periods need observations on every calendar day, "
+                      "valid same-currency revenue and no undated matching rows. Percentage growth needs positive prior revenue.")
     for key, title in (("product", "Product performance"), ("category", "Category performance"), ("region", "Regional performance")):
         doc.room(105)
         doc.subhead(title)
@@ -392,27 +394,39 @@ def financials(doc, data):
             doc.paragraph(f"Showing 12 of {len(rows):,} groups in analytics ranking order.", size=9, color=MUTED)
 
 
+def forecast_window(start, end, grain):
+    return start, period_end_text(end, grain)
+
+
+def forecast_unit(model, source):
+    if model["target"] == "revenue":
+        return unit_text(source["currency"])
+    return "transaction IDs" if model["target"] == "transactions" else "net units"
+
+
 def forecasting(doc, forecasts):
     doc.page("Predictive analytics")
     if not forecasts:
         doc.paragraph("No saved forecasts were selected. Observed sales figures remain available in the summary.")
     for result in forecasts:
         model, source, test = result["version"], result["source"], result["evaluation"]["final_test"]
-        unit = unit_text(source["currency"]) if model["target"] == "revenue" else (
-            "transaction IDs" if model["target"] == "transactions" else "net units")
+        unit = forecast_unit(model, source)
         title = TARGETS[model["target"]] + (f" | {clean(model['product'], 140)}" if model["product"] else "")
         model_description = (f"{MODEL_LABELS[model['method']]} | {model['engine_version']} | "
                              f"{model['horizon']} horizon ({source['grain']} periods, {unit}). "
                              f"Saved {model['created_at'][:10]}. Model version {model['id']}.")
         matched = result["insights"][0]
+        observed_start, observed_end = forecast_window(matched["prior_start"], matched["prior_end"], source["grain"])
+        forecast_start, forecast_end = forecast_window(matched["forecast_start"], matched["forecast_end"], source["grain"])
         labels, fractions = ("Comparable source periods", "Total"), (.68, .32)
         rows = [
-            (f"Observed {matched['prior_start']} to {matched['prior_end']}", number(matched["observed"])),
-            (f"Projected {matched['forecast_start']} to {matched['forecast_end']}", number(matched["projected"])),
+            (f"Observed {observed_start} to {observed_end}", number(matched["observed"])),
+            (f"Projected {forecast_start} to {forecast_end}", number(matched["projected"])),
             ("Projected change", percent(matched["percent"])),
         ]
         holdout = result["evaluation"]["split"]
-        evaluation = (f"Chronological holdout {holdout['holdout_start']} to {holdout['holdout_end']} | "
+        holdout_start, holdout_end = forecast_window(holdout["holdout_start"], holdout["holdout_end"], source["grain"])
+        evaluation = (f"Chronological holdout {holdout_start} to {holdout_end} | "
                       f"{test['count']} pairs | MAE {number(test['mae'])} | RMSE {number(test['rmse'])} | "
                       f"MAPE {percent(test['mape'])} ({test['mape_count']} eligible pairs).")
         chart_height = 84
@@ -430,7 +444,7 @@ def forecasting(doc, forecasts):
         for warning in source["warnings"]:
             doc.paragraph(warning, size=9, color=MUTED)
     if forecasts:
-        doc.paragraph("Forecasts use each saved model's original history and calendar. Report date filters apply to the "
+        doc.paragraph("Forecasts use each saved model's original history and calendar. Chart dates mark the start of each period. Report date filters apply to the "
                       "observed analytics. Ended projection windows are historical evidence. Holdout errors describe past "
                       "performance. Future outcomes can differ.")
 
@@ -557,8 +571,10 @@ def render_report(data, sections, cohort):
         doc.paragraph(f"Coverage | {quality['revenue_rows']:,} of {quality['lines']:,} selected lines have valid revenue. "
                       f"Dataset checks removed {quality['duplicate_rows']:,} identical lines and found "
                       f"{quality['undated_matching_rows']:,} undated lines before date filtering.")
-        doc.paragraph("Revenue comparisons use the immediately preceding calendar period of equal length when it "
-                      "has usable coverage in the same currency. Source values without a currency marker remain in source units.")
+        doc.paragraph("Recorded revenue comparisons use the immediately preceding calendar period of equal length. "
+                      "Both windows need observations on every calendar day, valid revenue in the same currency "
+                      "and no undated matching rows. Daily observations alone cannot verify export completeness. "
+                      "Source values without a currency marker remain in source units.")
         doc.paragraph("Forecast, recommendation, and assessment evidence retains the source's saved dates, model or "
                       "rule version, and limitations. Review the source and coverage before applying any recommendation.")
         return doc.finish(data["source"], data["analytics"]["period"])

@@ -12,7 +12,7 @@ const datasets = '/api/transactions/datasets';
 const heading = 'Enter Business Financial & Operational Data';
 const password = require('node:crypto').randomBytes(18).toString('hex') + '!Aa1';
 const header = 'transaction_id,date,product,category,quantity,unit_price,revenue,region\n';
-let browser, sample, bulk, imperfect, blank;
+let browser, sample, bulk, imperfect, blank, sparse;
 
 before(async () => {
   assert.match(baseURL || '', /^http:\/\/127\.0\.0\.1:\d+$/);
@@ -41,6 +41,10 @@ before(async () => {
     '4,2026-02-01,Desk,Office,1,5,12.50 USD,South',
   ]);
   blank = file('missing-value.csv', ['5,2026-02-01,Desk,Office,1,5,,South']);
+  sparse = file('sparse-periods.csv', [
+    '1,2026-01-01,Desk,Office,1,100 USD,100 USD,North',
+    '2,2026-01-14,Desk,Office,1,200 USD,200 USD,North',
+  ]);
   browser = await chromium.launch({ executablePath: process.env.BIZGUARD_TEST_CHROME || undefined });
 });
 after(async () => { await browser?.close(); });
@@ -57,12 +61,17 @@ async function openPage(t) {
 }
 
 async function signUp(page, email) {
+  const fromAnalytics = new URL(page.url()).searchParams.get('view') === 'analytics';
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
   await page.getByRole('button', { name: 'Create Account', exact: true }).click();
   await page.getByLabel('Full Name').fill('Analytics Test');
   await page.getByLabel('Email Address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: /Create Account .* Open Business Inputs/i }).click();
+  await page.getByRole('button', { name: fromAnalytics ? 'Create Account & Open Business Analytics' : 'Create Account & Open Business Inputs' }).click();
+  if (fromAnalytics) {
+    await page.getByRole('heading', { name: 'Business Analytics', exact: true }).waitFor();
+    await clickWorkspacePage(page, 'Business inputs');
+  }
   await page.getByRole('heading', { name: heading, exact: true }).waitFor();
 }
 
@@ -177,7 +186,7 @@ test('saved five-row and 1,000-row datasets drive filterable dashboards and a Ch
   await page.getByLabel('Start date').fill('2026-01-04');
   await page.getByLabel('End date').fill('2026-01-05');
   await apply(page, '26,000.00');
-  await amountShown(page, 'Revenue growth', '−65.3333%');
+  await amountShown(page, 'Recorded revenue change', '−65.3333%');
   await page.getByRole('heading', { name: 'Revenue fell' }).waitFor();
   await page.reload();
   await amountShown(page, 'Total revenue', '26,000.00');
@@ -263,4 +272,22 @@ test('missing and malformed values stay visible without creating money or dates'
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await page.getByRole('alert').filter({ hasText: 'Transaction dataset not found.' }).waitFor();
   await page.getByRole('button', { name: 'Retry analytics' }).waitFor();
+});
+
+test('sparse comparative periods show recorded amounts but no growth on dashboard or report', { timeout: 55000 }, async t => {
+  const page = await openPage(t);
+  await page.goto('/');
+  await signUp(page, 'browser.analytics.sparse@fixture.test');
+  await upload(page, sparse, 'Sparse sales fixture');
+  await clickWorkspacePage(page, 'Business Analytics');
+  await page.getByLabel('Start date').fill('2026-01-08');
+  await page.getByLabel('End date').fill('2026-01-14');
+  await apply(page, '200.00 USD');
+  await amountShown(page, 'Recorded revenue change', 'Unavailable');
+  await page.getByText(/Growth requires observations on every day/).waitFor();
+  assert.equal(await page.getByRole('heading', { name: 'Revenue rose' }).count(), 0);
+  await page.getByRole('button', { name: 'Preview report' }).click();
+  await page.getByText(/A comparable earlier period is unavailable/).waitFor();
+  await page.getByText('Recorded revenue change', { exact: true }).waitFor();
+  assert.equal(await page.getByText('100%', { exact: true }).count(), 0);
 });

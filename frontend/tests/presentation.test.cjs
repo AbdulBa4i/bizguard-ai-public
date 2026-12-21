@@ -49,6 +49,18 @@ test('public and guest views share an accessible, collapsed workspace disclosure
  assert.match(publicHtml,/id="workspace-navigation"[^>]+hidden/);assert.match(publicHtml,/aria-current="page"[^>]*>Home/);
  assert.doesNotMatch(publicHtml,/Future Insights|Exit demo/);
 });
+test('workspace URLs preserve mode and internal sign-in destinations without accepting external redirects', async () => {
+ const {readRoute,routeURL,authDestination}=await server.ssrLoadModule('/src/navigation.ts');
+ const base=new URL('http://localhost/?view=login&next=analytics&mode=research');
+ const route=readRoute(base);
+ assert.deepEqual(route,{page:'login',mode:'research',next:'analytics'});
+ assert.equal(authDestination(route),'Business Analytics');
+ assert.equal(routeURL(base,{page:'analytics',mode:'research'}).search,'?view=analytics&mode=research');
+ assert.deepEqual(readRoute(new URL('http://localhost/?view=login&next=https://example.org')),{page:'login',mode:'demonstration'});
+ assert.deepEqual(readRoute(new URL('http://localhost/?view=unknown&mode=research')),{page:'landing',mode:'research'});
+ assert.deepEqual(readRoute(new URL('http://localhost/?view=input&mode=research')),{page:'input',mode:'demonstration'});
+ assert.equal(routeURL(new URL('http://localhost/?view=dashboard#activity'),{page:'insights',mode:'demonstration'}).hash,'');
+});
 test('synthetic gauge labels model scores honestly while preserving numeric output',()=>{
  const html=renderToStaticMarkup(React.createElement(RiskGauge,{probabilityPercent:91.9,riskLevel:'HIGH RISK',healthScore:5}));
  assert.match(html,/91\.9%/);assert.match(html,/Synthetic distress score/);assert.ok(!html.includes('Failure Probability'));assert.match(html,/5/);

@@ -89,6 +89,10 @@ def bucket_end(start, grain):
     return month_end(start) if grain == "monthly" else start
 
 
+def period_end_text(start, grain):
+    return bucket_end(date.fromisoformat(start), grain).isoformat()
+
+
 def future_dates(last, grain, steps):
     key = bucket(last, grain)
     return tuple(bucket_start(key + lead, grain) for lead in range(1, steps + 1))

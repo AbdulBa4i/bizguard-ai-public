@@ -63,3 +63,10 @@ test('report quality notes distinguish filtered dates, omitted amounts and curre
   assert.match(html, /missing or invalid quantities/);
   assert.match(html, /excluded from the selected date range/);
 });
+
+test('analytics methodology explains calendar coverage and export completeness', () => {
+  const html = renderToStaticMarkup(React.createElement(report.AnalyticsMethodology));
+  assert.match(html, /observations on every day/);
+  assert.match(html, /no undated matching rows/);
+  assert.match(html, /cannot verify export completeness/);
+});

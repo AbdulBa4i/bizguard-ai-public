@@ -83,4 +83,4 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-The [release manifest](PUBLIC_RELEASE_FILE_MANIFEST.md) and [security audit](PUBLIC_RELEASE_SECURITY_AUDIT.md) describe the [initial public snapshot](https://github.com/AbdulBa4i/bizguard-ai-public/tree/0e546d0641e7921f8df5c7cc9a28972d5c593b7b).
+The [release manifest](PUBLIC_RELEASE_FILE_MANIFEST.md) and [security audit](PUBLIC_RELEASE_SECURITY_AUDIT.md) describe the release candidate and its verification. The GitHub Actions workflow runs the non-training backend suite, frontend tests and production build on public repositories. The local application stores private records in SQLite. The model explorer is the static public demonstration.

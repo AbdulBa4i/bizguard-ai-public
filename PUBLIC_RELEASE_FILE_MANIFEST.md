@@ -1,15 +1,15 @@
-# Public release file manifest
+# Current release candidate file manifest
 
-There are 171 release paths. The export retained 168 committed paths, replaced the private README and added two release records. The export excluded 175 tracked paths outright and replaced one tracked file. It excluded all 203 untracked files and the unpublished working-tree edits.
-
-## Released paths
+The candidate contains 183 reviewed paths. It retains the public main tree and applies the reviewed application and CI changes. This manifest lists the exact contents of the source archive.
 
 | Path | SHA-256 |
 | --- | --- |
+| `.github/workflows/ci.yml` | b69878acdcab5d541f3f8f26b745ecea5b01d0e6041c89dc73b989b5d6d5744e |
+| `.github/workflows/showcase.yml` | c9e4c1abf63417d436afca45a738ba4467e1a3479b1ebfb4c43ceb600ded0003 |
 | `.gitignore` | 775b6c9d1a827f8ce9d0e282b79bd47de200507568c7017cdd0dc06a82ce0b4c |
 | `PUBLIC_RELEASE_FILE_MANIFEST.md` | Self-reference omitted |
-| `PUBLIC_RELEASE_SECURITY_AUDIT.md` | dfdfa8b14eecafc10a7a6e3f9cfc22be720156ecf78dca6774c91e2d6fa91d44 |
-| `README.md` | 68f6e7399882b0245700a7cf976baecd7597d09a2e88c4e38e5fd17d08a44b2a |
+| `PUBLIC_RELEASE_SECURITY_AUDIT.md` | d5df449395b5956b45977552b28671bfe1a5bb15e151741460951b844789c718 |
+| `README.md` | 450af7130f912f190fd05128691f656ce3045169dbfb73ff2ab3259f183eb316 |
 | `backend/adaptive/a2_catalog.json` | b54ab9ad0dd1f3b94e05783049b27166eb3b2b82aa4bdd3839de7097e69d7f34 |
 | `backend/adaptive/catalog.py` | a0cd4453fa81bb69f5340c1b71f8801a6eed30143120ba5d2689c2bd71282908 |
 | `backend/adaptive/contracts.py` | 43ff0035828e4915ac8b8adffca2452ddda0572ca381d80446991202d59103eb |
@@ -21,9 +21,9 @@ There are 171 release paths. The export retained 168 committed paths, replaced t
 | `backend/assets/pdf-fonts/NotoSansTamil-OFL.txt` | f8ff8ce7d0a81bf8d5e121c635ef027250c531f2fd37d5988b8dd6e45f19d7f1 |
 | `backend/assets/pdf-fonts/NotoSansTamil.ttf` | aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88 |
 | `backend/assets/pdf-fonts/README.md` | 8f92489d26e2d62e4e80390836b175dc1f2bf93ed79d50321a020fa0b45b1305 |
-| `backend/auth.py` | 8751fb78364feb94d2572c0121205d9eb758515511846b7437354d2916a74209 |
-| `backend/business_recommendations.py` | 0355272266927bce6d65898dc0ff41252dae2a0c6275317bce3aabe4a239bfd0 |
-| `backend/database/db.py` | e028d1323895c944e7e428011de7cecb825fe756a6d4cabd8544f8e51b953972 |
+| `backend/auth.py` | 0d6353c6ef4e5da0afab22c2ec14e75ca66313aedf563013798cf1618bd3093b |
+| `backend/business_recommendations.py` | 971b201af203ace91cc80208578bff7465b5bbe454431a637924891abc2ba50e |
+| `backend/database/db.py` | ec904b40281c8271286841fbb6369461faa6ba8560f1249a22188a83483adebe |
 | `backend/database/forecast_db.py` | 3be6e91740d44d9dea682731b08d39c3f7c36a4f5a7a7ff3fcae3d3e1c7a48c4 |
 | `backend/database/insights_db.py` | 9a26d63e4847df7875897b975766d4f08fb98eef492c257b203fc5c3881cb33c |
 | `backend/database/migrations/business_recommendations_v1.py` | 17c054b0225bc0586ab888a6c741c908640bf1019c1b2a48f15097f2b25f821b |
@@ -41,48 +41,52 @@ There are 171 release paths. The export retained 168 committed paths, replaced t
 | `backend/schemas/forecast_evaluation.py` | 3ae3f3d94e4323b95ff384c478c7b66a3e029c5cc893055e890ee9e0706c4b5e |
 | `backend/schemas/insights.py` | 83f00805519b478ea4874f9ab7d9a64250e3a1d1ea91d4d2615ffcb084311ecd |
 | `backend/schemas/research.py` | f656a73a40813fc2904fd43721d2200ef2349cce239aadcab1373744c9c705d2 |
-| `backend/services/business_recommendations.py` | cda5c5e816c22be69bdc98e31e01191f00c429f393cffa8602da443e812d9e65 |
-| `backend/services/executive_pdf.py` | 0ed4d8d4bff06a4735ad4136d8934d86b079756d7b957db279681328466a21aa |
+| `backend/services/business_recommendations.py` | 2f9fefbf1b8e27a273c00f781096288c42a83eae9bdead44060cbd7f1fd6a0c5 |
+| `backend/services/executive_pdf.py` | 737c50e7539702898a198fa255c5c2edb383c8bdd0d77aa9d39bb2ca27e79aa4 |
 | `backend/services/explanation_service.py` | c2cec136b358bf9c3d35a80119ecdd355b732910a69a9a1d3b08d91aef03e128 |
 | `backend/services/forecast_evaluation.py` | b6691a2d6a92e3e1895f3576399b81d443a21789518974af8e0db1df9944d46d |
-| `backend/services/forecast_series.py` | d4aedbc70a0e7ccd4b9b5e98b954eb082791a79ed256fc48c18892a960d6cf44 |
+| `backend/services/forecast_series.py` | cabbcedfcb63b7fbc43db1993f469dd5c7287eadd958fd9debe5d63766404c09 |
 | `backend/services/insights_service.py` | bf5bf51aabbbd1e8dbbe67d1ee5bd7c2fc34883158caabf32902a00d429d6a11 |
-| `backend/services/ml_service.py` | b1537de83324142343ea8127ac6ce1a8423fb4c35c21247f71f41bfccf34357b |
+| `backend/services/ml_service.py` | 390859dc0084b9e7dd776025d5159dc8d2fbd61cd4c4d23db3ca662fa8911bba |
 | `backend/services/real_ml_service.py` | 0d4f078343380f7295015be250014418b121774d13d26d41d9d6eed98a24b5be |
-| `backend/services/recommendation_engine.py` | 5e8f465eb67f1467e7e6eac1e96793c555c469f6d97f3776f5a4eeab67ae56f4 |
+| `backend/services/recommendation_engine.py` | 8dcc064b1af6ba0f20ad2730aa3a7a68f1ec88d1ca3b88287eac49053ca5832f |
 | `backend/services/sales_forecast.py` | feeda9e49d8dfd5218a43753fec0630224812a6e2d151b6553efa65f7cf86f9e |
-| `backend/services/transaction_analytics.py` | 61e5f8dd8f20bb83e0275329ffa5cb1174f97c4651aab839db9dc9d022572710 |
+| `backend/services/transaction_analytics.py` | 9df24bc5faf2e0cc2cbb60eb8dbac09d77b3670fd81e16db0d20cd1174779eeb |
 | `backend/transaction_analytics.py` | 09d610263c18f8bdc417334df328dfb1fa9ee967d58917d6573eaa8898130025 |
 | `backend/transaction_csv.py` | c56363b60aa53c802718dbc6cf66217c8eedfebf3907cbbeb967083864696def |
 | `backend/transaction_datasets.py` | e72ac850fed2a46de6db18d11f3d8d739708b5bf3a715f905d910a13dd1e3d8f |
 | `backend/transaction_forecasts.py` | 34b8c8fedd1792f44e06410ba26cd85161a4dcce0e2f9988cc4cb8a12519e640 |
+| `docs/explorer.md` | 674d545afa8fc786b59c65faf3702a4ba4d2df56ee528448a036e8db12ae4dcb |
 | `docs/project-management/PHASE_7_OPERATIONS.md` | e146e51dffbbfc17ac2621b823ba25c0f29f4c94267bd951d542b6449b016940 |
+| `docs/research.png` | 5f52bd6f8aaf764a68bb49a8edc79fcb27addb5950173c8dda61d08bcc3deaa8 |
+| `docs/scenario.png` | 9c720b27f410ef9628201772d9f768fe58bf50517dec8e9b919a80aec27c848c |
 | `frontend/index.html` | bc08f1a2bb86a3d0df89d5b65f5040c1173d8d49b033ae9da0268cce9c93d52e |
 | `frontend/package-lock.json` | 78310c78aa542d2d2af74586b94e0922a174adc29224e2bfaaec78ec25601092 |
 | `frontend/package.json` | 12faa2bde2f2440b96b7b5c38e2853c076f6f035bcd5dc96fed9ff9a943d2a1f |
-| `frontend/src/App.tsx` | 783230a4dbd2d562cae4f6110a41b8dede0a046afc2739c6b47023cedceefb88 |
+| `frontend/src/App.tsx` | a9534a8a151adadd87e076e84ab0c681c6f6a4505ee1e1f5f5ad8b3fa552344e |
 | `frontend/src/assets/hero-financial-statement.jpg` | bff59e265708412b81c8456c3ed0d879628c4cdc700305150fb900b4c7e1c007 |
 | `frontend/src/businessInputCsv.ts` | 08a7832880c3359d3fbe6b9469627536ac859842f6d415efbe928ce3735c4478 |
 | `frontend/src/businessInputFields.ts` | 366603b406a0b0a7db40a20791ca0cc03bf9f3de0a61d571b4386b29973946b4 |
 | `frontend/src/components/AnalysisOverview.tsx` | 9f2be839980adcdc966ca9a47ce82820c423ea73c770557764240604cbe3814a |
 | `frontend/src/components/AnalyticsCharts.tsx` | b50ff34e791ec4a606807405cc61ee5795ecdf26d788a24ba1e78e244006387f |
-| `frontend/src/components/AnalyticsReport.tsx` | 3dd3d2b5302cc09cb16f2632ea727389aca1b954255b96d40d7c66f61b243815 |
+| `frontend/src/components/AnalyticsReport.tsx` | 5555a7aade6e5b1a8b85080a2b1dc38ce7d1e8c078b7daa4c8ccb9a16f834d88 |
 | `frontend/src/components/BusinessInputCsvImport.tsx` | a770c27c488e03e4be68d56250c8f348e414dcd043dcdc292b395021db4fa616 |
 | `frontend/src/components/ExplanationWaterfall.tsx` | 42c4a9452310772a6054cddea3dcbb6fe7afa868f580a261f9f41d77f47e8213 |
 | `frontend/src/components/Footer.tsx` | 1d01c3c806bbf74eea414a388bb268d4fe28c14834bf96846d2b98a8c41a3e2c |
 | `frontend/src/components/MonthlyOperatingTrend.tsx` | bd3c25de630b65d77dc9de9930d362eb73cd2752d0d36cc4c1eadc7537be17d2 |
-| `frontend/src/components/Navbar.tsx` | 2434112c57312c12be937d82cd150f21ca434d66485b67005b7cf921b8eb853f |
+| `frontend/src/components/Navbar.tsx` | 8255cca7d7b81cccc59f3e0dd7b142e68a1da872c50511d3b40159d2df4016f2 |
 | `frontend/src/components/PrivateHistory.tsx` | ecf6cb583e4ab142bd2608aa60319ea2bd36781fde8235bbc077519e15877b27 |
 | `frontend/src/components/RecommendationEvidence.tsx` | f84f562e7dd08353c852675ae3c3a465d5500fdb34287f7271799347a34b3f7a |
 | `frontend/src/components/RiskGauge.tsx` | e6dc06f88857a9426ff6c04e7251b61e899e07240ac78784376a1e91fc7f56f2 |
 | `frontend/src/components/SHAPWaterfallChart.tsx` | 8279c5e1bbccaa4dd8181aca14ebf40ff87af846815f2ebe33f4a45c77764188 |
-| `frontend/src/components/SalesForecastCharts.tsx` | f615dd1683dbf47b299dc46e025a020de0eead4d885b03a7d7ec97b4c5f38b73 |
+| `frontend/src/components/SalesForecastCharts.tsx` | cee6a628a5eb064a5c97bc99841e78c03598571a97f8a0a893ea4eaa67564848 |
 | `frontend/src/components/TransactionDatasetHistory.tsx` | e5142fafb4784e17757b59efd5fb24ddb24e988e087115289aec98b5cb4a5d69 |
 | `frontend/src/components/TransactionTable.tsx` | e05bf37f61ca7a0dfba2149a4268622e2599256ce6b3e573d4311fcfd6808339 |
 | `frontend/src/dashboard.css` | 683163b040e04fe30e99ba5562a662fb61385f449dddcf876ade1b0a17a4b49d |
 | `frontend/src/main.tsx` | 436595a63e60233c6004246ac73d885b74a75d9b382fd424cc96fd728be7d4d1 |
-| `frontend/src/pages/BusinessAnalytics.tsx` | 5b79f6d7ac04ba537ef2c7aeb8bb1b2d7c678dbe6cd66d0de15a3f78c22ba663 |
-| `frontend/src/pages/BusinessInput.tsx` | 606d46a1e777297400a52da6469591c433a19e6aaafb30c9cc29ec7d14527c82 |
+| `frontend/src/navigation.ts` | a447f27c7c941d0d27b6465cc7844a6d9fadeec3fc1412dd62d336eb4ab961ef |
+| `frontend/src/pages/BusinessAnalytics.tsx` | 9034fb4d9604104438b18b6f12fe2a6131f003d64e4684d8c5f37b7d5e1909de |
+| `frontend/src/pages/BusinessInput.tsx` | 303ca244c7c3d22f19d7fe1fb83d2688c5c8c7780d8dfde073c7e0ff3887a9fb |
 | `frontend/src/pages/BusinessRecommendations.tsx` | 6ca91c49250a9ba82299093685bcae94a72b2300c3c3bd5969244d37d146ad03 |
 | `frontend/src/pages/Dashboard.tsx` | 0cf57e2831b00a5b1f9ab7b39420fcf78ab02dbfed02ab14e17e67d7e66497d8 |
 | `frontend/src/pages/ExecutiveReport.tsx` | ec56deef5679ce22970e0dc2bf01d540cea764e3c622811fbdd3afe4648b19bf |
@@ -94,7 +98,7 @@ There are 171 release paths. The export retained 168 committed paths, replaced t
 | `frontend/src/pages/PredictionResult.tsx` | 2f6e4c4eb047b413472f568d2d7a374496e6a8b003dafc8e09dd2ca439d27d88 |
 | `frontend/src/pages/PredictiveAnalytics.tsx` | a7c18d1a90e42405e068ee98c2ae1c4b863ce37f13ad53100afd85fdc8c3cbfa |
 | `frontend/src/pages/Recommendations.tsx` | 54894883c295b8ac3b607a60fc7833df1b88468adcd35e68289be76bb491f78c |
-| `frontend/src/pages/Reports.tsx` | 7b958c40a146604c352165beee0fd2fa36cb83ee679d0a1859e6d43ec22975a1 |
+| `frontend/src/pages/Reports.tsx` | 0685f10f3f5eded1f79f47c60f4c3108491d8fa44b95278fc313d3c862fb067e |
 | `frontend/src/pages/ResearchWorkspace.tsx` | 572af78d386c6fd75accbb4d1e89f78296615e63dae70f2515a9d5adbe937b7b |
 | `frontend/src/pages/SHAPExplanation.tsx` | 53a27fc7bc649abe6319baa7d9c4cb318002da5d2a0004cb128596519afd6b68 |
 | `frontend/src/pages/Signup.tsx` | d3313666ce2278ab9918a1f413e973081e4aa50b6e89044ae1854eb0899ebc34 |
@@ -114,24 +118,24 @@ There are 171 release paths. The export retained 168 committed paths, replaced t
 | `frontend/src/types/salesForecast.ts` | 53cd427f21226f7dc3e8b25991b377966a6c9eba12d3fb3bc97440c1d7415d6f |
 | `frontend/src/types/transactionAnalytics.ts` | b9d2f5aed56d826d8c70eb0b37686f539a0022f39a51fe15d49ecc0581682a5e |
 | `frontend/src/vite-env.d.ts` | 65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5 |
-| `frontend/src/workspace.css` | 1a40feb9bd04c2e98d28f224d0556fe690d08ca8798124c9751e1a9a19ec8dcf |
-| `frontend/tests/business-analytics.browser.cjs` | cbfb610258ab868467bdba0aa3f49f1bee5414e3feb538a45c599995858930cf |
-| `frontend/tests/business-analytics.test.cjs` | 734922296c2747fbed70ba462ef56169689808c91772ece35390dc836822a61f |
+| `frontend/src/workspace.css` | ee646fa6c5debcc9fda59f0f1b18479d9bc3bf0cb165af7112ae32355e5d52a7 |
+| `frontend/tests/business-analytics.browser.cjs` | fb021e80da0fd079ff19f6a5c2b4b1ff0cf10abe250462242ff1234e1862de8f |
+| `frontend/tests/business-analytics.test.cjs` | a39704d2bb9678f30f32d57c397b47feae92d72e080b1673b0aec1d4e07e0067 |
 | `frontend/tests/business-input-csv.test.cjs` | 7f42b76af28a25a693a900f4a581a83ed449368e77c52eb40f39e362e7913c06 |
-| `frontend/tests/business-input.browser.cjs` | ce6c258fe48597ed5e6d658a38851471e66328e1ed08492eb2f7d67bd8fe497c |
-| `frontend/tests/business-recommendations.browser.cjs` | e468644177571cbf347109b33732d205f0764ead8cf7c69d32660c2bc5c5ec4f |
+| `frontend/tests/business-input.browser.cjs` | 843394b5446abd471d346dcdfd7518f7036b9ed8a00dfcedc5647f27721ec0a7 |
+| `frontend/tests/business-recommendations.browser.cjs` | baf316d4f3a0ecd3ab47bbd0ea9a8285f5ce9946e1d3c791001b497ef3d60967 |
 | `frontend/tests/consistency.test.cjs` | 2f868a71d5d64105d65c77aeefa4a45d71121e801ce8f9033b26fe7f6cf35668 |
 | `frontend/tests/dashboard-refinement.browser.cjs` | 865366e84c73f8cfaa0d7b6bdf767815284ab858cec0195909d73ae5fa997349 |
 | `frontend/tests/dashboard.browser.cjs` | a8e9e9d6e982b34b6fdd5439a65236a62d291883161259a74bba0428170ff90e |
-| `frontend/tests/executive-report.browser.cjs` | f9735f9e6cb1da4499fabdbb78d0677464e7534c299599febb46bb5989e38144 |
-| `frontend/tests/explainability.browser.cjs` | 8050e6ba3d0b4af366a85a90e9b736c7f0048270befb446b0fa2a4c62b4e3258 |
-| `frontend/tests/insights.test.cjs` | f2e385a7a332b4eeb7ad0ea16acf1f8da4f85c288c4765f182621f77a926ce94 |
-| `frontend/tests/presentation.test.cjs` | 0700b2c6b164f933d96bd9dd61dbdeb51ed396672aef75d1c97c55c8b08feacf |
+| `frontend/tests/executive-report.browser.cjs` | f477d601ef26b81f928de33f1ef6d452e122d23e28c3948d262cfeb3875b208c |
+| `frontend/tests/explainability.browser.cjs` | f9ec4b99dae28be4367eebe3c44598ed8d0a794c169e1ef61c69db896d227c77 |
+| `frontend/tests/insights.test.cjs` | 626fc0c1995e1b21264cee07a626fd5e49d76251658147685815d0184f1f05be |
+| `frontend/tests/presentation.test.cjs` | db0531a58c5d8601c50056a85b5979e8b0921bc6f5988505120ce6c66e6aac60 |
 | `frontend/tests/reliability.browser.cjs` | dd127ab7824c7f9614bf7ca89e09f26d74297ac0f931f203ba830e859c327f97 |
-| `frontend/tests/sales-forecast.browser.cjs` | 6eb61a1d160696bdb413dc7d066fa79f58413e60a4cdefcf2b2fc34d142ee8ae |
+| `frontend/tests/sales-forecast.browser.cjs` | cca60e6229eb058a0793e7780664c1c5a888ac0b309a6a18a031ff66531a57d3 |
 | `frontend/tests/sales-forecast.test.cjs` | b8234533dd90a5dcf2e988a6b5dc2c42e567f673c44a9228ea5af163f34ff5bf |
-| `frontend/tests/session.browser.cjs` | 5334585280130ab62f6e2bc73455d8d96ec1d6d29789857f2be06a4fad89b32e |
-| `frontend/tests/shell.browser.cjs` | 853bc18830f45e6d4a56ca461fcdca6e281406758660be8c132270b766e19a62 |
+| `frontend/tests/session.browser.cjs` | f8fa16ab1bc7c8014ceccc96b5c0503440e8831eeeb3f0d81a6c2113c7fd3d28 |
+| `frontend/tests/shell.browser.cjs` | dda7b218a8639d9625b9c7182815a6a01f3222d3a326e42f75fa88210a24fb14 |
 | `frontend/tests/transaction-csv.browser.cjs` | 7ead68c549a55fa79cd3af63d6ea05be043eb80cc000ea0eff52e44ec9ca976a |
 | `frontend/tests/transaction-datasets.test.cjs` | 86467ed59d1ea73b425b2ad0844061e75310f6b71a7072300fe28c0e7656705d |
 | `frontend/tests/workspace-browser-helpers.cjs` | 34966cfeed490eedd6492ba03bb6a90392b1fb2b0596a14b10ba11f671454301 |
@@ -164,196 +168,22 @@ There are 171 release paths. The export retained 168 committed paths, replaced t
 | `requirements.txt` | cf1bc239135cd75644ed903a06ec0e2ec70275105d7d239ab0cf47248c5dfc0c |
 | `run_bizguard.sh` | cded7aa8f99f97d9bd57173ae402df8c217325e4758d2fd2c47dffc73666996e |
 | `scripts/backup_sqlite.py` | 2880fa19af22c565cc24a2b969b72e01c776b2ab0f138943705e2464e11eeb94 |
+| `scripts/build_showcase.py` | 6493337b7241d8e39a1ea0667408448414332c02bcc3f0500cb2c50d99ad4e25 |
+| `scripts/check_showcase.py` | f1def991cfdd556954571e8268c6b3cb0b5342ab3d2117b86f97a63eb11f3c7b |
 | `setup_bizguard.sh` | 62295d6ae434b7e4283a183ee0ae8e05afc9b1d163bd0fe100de047477b02a68 |
+| `showcase/app.js` | a59725bf1e5130800fa3b5bf61be9e23e0fe1838dc7c17bf2949d9b02b781c6a |
+| `showcase/data.js` | 726a5898bca17054b804b1a8ac93d6925c2ddcae34000187625e501af74719cb |
+| `showcase/index.html` | f5ecf0b5ffe5f6a218c0143197a1ddb83a203fc2c75a9b23ded88b1000dfb48f |
+| `showcase/style.css` | 0bac096ab766ca8789c21fcfcc7811ce721b9d262addd4a391d11351c6df03b2 |
 | `tests/adaptive_fixtures.py` | 5834d53bdcc3e84808dbe93e43a0ef1fd5b1adb6858ef50fd3d793468d18c94c |
 | `tests/run_nontraining.py` | 8bd0119e82d117dfd92d6474d25d322d8da4000dccd84fa34a69d0267679d61b |
 | `tests/test_adaptive_contracts.py` | 6603941fa8430003c6ae60efdde7af72a895fecefa465b6ceab9b9f719c27d6c |
-| `tests/test_api.py` | b93a2fd0b058e3856d394d10aab780943dfc514d8821da8c4157a0b2712ba556 |
-| `tests/test_business_recommendations.py` | bbb2ef876c272257ed2d83ea27106493511dd6fb512a2d6e2d8bc6b0a583ef4f |
+| `tests/test_api.py` | 1dabcd6b97334c861d2421b1c4b26a1a203addf97d2e2459b19b4e65a2d59196 |
+| `tests/test_business_recommendations.py` | 2e962b1ae14d73f84202c43f3d74a3acc1708b615e5216cd867ebf682cd651a9 |
 | `tests/test_forecast_evaluation.py` | 7b4d2c4dae809769ad5a8b5ab88fb8ec3a8f8689a5d1bb4ee4aacdc096c9ab7b |
 | `tests/test_forecast_series.py` | a7acb49cdb368b4419ba860985f86137627de3bb3dd17d06eacfe84f50a76c04 |
 | `tests/test_insights.py` | 7122c2031f6d17f608f91fca3a3d10c437b754720b8e2e77100e37755be9b875 |
-| `tests/test_ml.py` | 34e68a9c586a42ccecf67d629cee4d0aa5d764778474bfec6ca4052932291588 |
+| `tests/test_ml.py` | e8f20ac4b20e396385b2884c33315bd06d94503cbf32414045183ed0829430fe |
 | `tests/test_real_ml.py` | bac2528fa4da2efcef673a62b65e1733039dac89e61a341a624b0cc7d3080380 |
 | `tests/test_sales_forecast_training.py` | 099219c69f0f3284da2732d9f2c9c2a5a149738310b2e3a4f280e60cb18aceba |
-| `tests/test_transaction_analytics.py` | e12a07e66b0b9d06d056de63e0dddf009f84bef05f198e8eb7d7c5fd6b4802ac |
-
-## Excluded tracked paths
-
-- `.env.example`
-- `.vscode/launch.json`
-- `.vscode/settings.json`
-- `PROJECT_AUDIT.md`
-- `docs/final-review/FINAL_REVIEW_EXAMINER_PRESENTATION_OUTLINE.md`
-- `docs/final-review/FINAL_REVIEW_EXECUTIVE_BRIEF.md`
-- `docs/final-review/FINAL_REVIEW_MODEL_EXPLANATION.md`
-- `docs/final-review/FINAL_REVIEW_READINESS_CHECKLIST.md`
-- `docs/final-review/FINAL_REVIEW_RISK_AND_LIMITATIONS.md`
-- `docs/final-review/FINAL_REVIEW_SYSTEM_DEMONSTRATION_GUIDE.md`
-- `docs/final-review/FINAL_REVIEW_VIVA_QUESTIONS_AND_ANSWERS.md`
-- `docs/retail-pilot/RETAIL_PILOT_ACCOUNTING_POLICY_SPECIFICATION.md`
-- `docs/retail-pilot/RETAIL_PILOT_COMPLETE_KPI_FORMULA_REGISTER.md`
-- `docs/retail-pilot/RETAIL_PILOT_DATA_QUALITY_AND_LINEAGE_POLICY.md`
-- `docs/retail-pilot/RETAIL_PILOT_FINAL_PREIMPLEMENTATION_READINESS_REPORT.md`
-- `docs/retail-pilot/RETAIL_PILOT_KPI_FORMULA_ACCOUNTING_POLICY_DECISION_REGISTER.md`
-- `docs/retail-pilot/RETAIL_PILOT_OWNER_DECISION_PACKAGE.md`
-- `docs/retail-pilot/RETAIL_PILOT_PUBLIC_DATASET_ASSESSMENT.md`
-- `docs/retail-pilot/RETAIL_PILOT_SYNTHETIC_REFERENCE_DATA_SPECIFICATION.md`
-- `docs/retail-pilot/RETAIL_PILOT_WARNING_POLICY_SPECIFICATION.md`
-- `ml/dataset/real/uci_572_original.zip`
-- `ml/saved_models/shap_explainer.joblib`
-- `ml/saved_models/xgboost_bizguard_model.joblib`
-- `reports/DEMO_SCRIPT.md`
-- `reports/ENGINEERING_REPORT.md`
-- `reports/FEATURE_DICTIONARY.md`
-- `reports/FINAL_ACADEMIC_CONSISTENCY_AUDIT.md`
-- `reports/FINAL_BASELINE_VS_INTEGRATED.md`
-- `reports/FINAL_LIMITATIONS.md`
-- `reports/FINAL_ML_RESULTS.md`
-- `reports/FINAL_PRESENTATION.md`
-- `reports/FINAL_PRESENTATION_STORY.md`
-- `reports/FINAL_PROJECT_FREEZE.md`
-- `reports/FINAL_PROJECT_REPORT.md`
-- `reports/FINAL_REFERENCES.md`
-- `reports/FINAL_REVIEW_BASELINE.md`
-- `reports/FINAL_REVIEW_DEMO_SCRIPT.md`
-- `reports/FINAL_REVIEW_READINESS_REPORT.md`
-- `reports/FINAL_REVIEW_SCREENSHOT_CHECKLIST.md`
-- `reports/FINAL_REVIEW_TECHNICAL_AUDIT.md`
-- `reports/FINAL_SUBMISSION_CHECKLIST.md`
-- `reports/FINAL_VERIFICATION.md`
-- `reports/FINAL_VIVA_PREPARATION.md`
-- `reports/FRIEND_VERSION_INTEGRATION_PLAN.md`
-- `reports/INTEGRATED_PROJECT_VERIFICATION.md`
-- `reports/LITERATURE_REVIEW.md`
-- `reports/ML_METHODOLOGY.md`
-- `reports/ONE_MINUTE_EXPLANATION.md`
-- `reports/PROJECT_VIVA_GUIDE.md`
-- `reports/REAL_DATA_FEATURES.md`
-- `reports/REAL_DATA_MIGRATION.md`
-- `reports/RECOMMENDATION_AUDIT.md`
-- `reports/SCREENSHOT_PLAN.md`
-- `reports/SMOKE_TEST.md`
-- `reports/SUBMISSION_CONSISTENCY_AUDIT.md`
-- `reports/SUBMISSION_INDEX.md`
-- `reports/THIRTY_SECOND_EXPLANATION.md`
-- `reports/THRESHOLD_ANALYSIS.md`
-- `reports/VIVA_QA.md`
-- `reports/VIVA_TRAPS.md`
-- `reports/design/milestone32/DASHBOARD_MOCKUP.html`
-- `reports/design/milestone32/hero-financial-statement.jpg`
-- `reports/design/milestone32/render_hero.py`
-- `reports/diagrams/README.md`
-- `reports/diagrams/architecture.json`
-- `reports/diagrams/architecture.png`
-- `reports/diagrams/architecture.svg`
-- `reports/diagrams/diagrams.mmd`
-- `reports/diagrams/er.json`
-- `reports/diagrams/er.png`
-- `reports/diagrams/er.svg`
-- `reports/diagrams/use_case.json`
-- `reports/diagrams/use_case.png`
-- `reports/diagrams/use_case.svg`
-- `reports/diagrams/workflow.json`
-- `reports/diagrams/workflow.png`
-- `reports/diagrams/workflow.svg`
-- `reports/evaluation/dashboard-desktop.jpg`
-- `reports/evaluation/dashboard-mobile.jpg`
-- `reports/evaluation/evaluation.png`
-- `reports/evaluation/integration_verification.json`
-- `reports/evaluation/shap_beeswarm.png`
-- `reports/evaluation/shap_global.png`
-- `reports/evaluation/shap_local.png`
-- `reports/evaluation/test_predictions.csv`
-- `reports/evaluation_real/dashboard-desktop.png`
-- `reports/evaluation_real/dashboard-mobile.png`
-- `reports/evaluation_real/dashboard-published.png`
-- `reports/evaluation_real/evaluation.png`
-- `reports/evaluation_real/finalization/audit.json`
-- `reports/evaluation_real/finalization/browser-verification.json`
-- `reports/evaluation_real/finalization/dashboard-desktop.png`
-- `reports/evaluation_real/finalization/dashboard-mobile.png`
-- `reports/evaluation_real/finalization/dashboard-published.png`
-- `reports/evaluation_real/finalization/gates.json`
-- `reports/evaluation_real/finalization/publication-verification.json`
-- `reports/evaluation_real/finalization/published-gates.json`
-- `reports/evaluation_real/finalization/validation_predictions.csv`
-- `reports/evaluation_real/finalization/validation_thresholds.csv`
-- `reports/evaluation_real/finalization/validation_thresholds.png`
-- `reports/evaluation_real/integration_verification.json`
-- `reports/evaluation_real/shap_bar.png`
-- `reports/evaluation_real/shap_beeswarm.png`
-- `reports/evaluation_real/shap_local.png`
-- `reports/evaluation_real/test_predictions.csv`
-- `reports/final_review/final-gates.json`
-- `reports/final_review/http-checks.json`
-- `reports/final_review/implementation-manifest.json`
-- `reports/final_review/independent-real-ml-audit.json`
-- `reports/final_review/independent-synthetic-evaluation.json`
-- `reports/final_review/live-final.json`
-- `reports/final_review/pdf-publication.json`
-- `reports/final_review/publication-check.json`
-- `reports/final_review/python-advisories.json`
-- `reports/final_review/responsive-checks.json`
-- `reports/final_review/screenshots/01-login.jpg`
-- `reports/final_review/screenshots/02-dashboard.jpg`
-- `reports/final_review/screenshots/03-input.jpg`
-- `reports/final_review/screenshots/04-prediction.jpg`
-- `reports/final_review/screenshots/05-health-score.jpg`
-- `reports/final_review/screenshots/06-shap.jpg`
-- `reports/final_review/screenshots/07-recommendations.jpg`
-- `reports/final_review/screenshots/08-history.jpg`
-- `reports/final_review/screenshots/09-real-data-mode.jpg`
-- `reports/final_review/screenshots/10-synthetic-mode.jpg`
-- `reports/final_review/screenshots/11-research-health.jpg`
-- `reports/final_review/screenshots/12-mobile.jpg`
-- `reports/final_review/screenshots/13-mobile-result.jpg`
-- `reports/final_review/screenshots/manifest.json`
-- `reports/final_review/security-checks.json`
-- `reports/integration/after-npm-audit.json`
-- `reports/integration/after-python-audit.json`
-- `reports/integration/authenticated-research-history.jpg`
-- `reports/integration/final-python-audit.json`
-- `reports/integration/independent-ml-audit.json`
-- `reports/integration/integrated-a-1440.jpg`
-- `reports/integration/integrated-a-390.jpg`
-- `reports/integration/integrated-b-1440.jpg`
-- `reports/integration/integrated-b-390.jpg`
-- `reports/integration/integrity-results.json`
-- `reports/integration/launcher-verification.txt`
-- `reports/integration/manifest.json`
-- `reports/integration/responsive-checks.json`
-- `reports/screenshots/01-login.jpg`
-- `reports/screenshots/02-dashboard.jpg`
-- `reports/screenshots/03-business-input.jpg`
-- `reports/screenshots/04-risk-prediction.jpg`
-- `reports/screenshots/05-health-score.jpg`
-- `reports/screenshots/06-shap-explanation.jpg`
-- `reports/screenshots/07-risk-factors.jpg`
-- `reports/screenshots/08-recommendations.jpg`
-- `reports/screenshots/09-history.jpg`
-- `reports/screenshots/10-synthetic-mode.jpg`
-- `reports/screenshots/11-research-mode.jpg`
-- `reports/screenshots/12-mobile.jpg`
-- `reports/screenshots/manifest.json`
-- `reports/submission/BizGuard_AI_FINAL.pptx`
-- `reports/submission/BizGuard_AI_FINAL_PRESENTATION.pptx`
-- `reports/submission/BizGuard_AI_SUBMISSION.pptx`
-- `reports/submission/FINAL_PROJECT_REPORT.docx`
-- `reports/submission/FINAL_PROJECT_REPORT.pdf`
-- `reports/submission/correction_evidence/BizGuard_AI_FINAL-integrity.json`
-- `reports/submission/correction_evidence/BizGuard_AI_FINAL-layout.json`
-- `reports/submission/correction_evidence/BizGuard_AI_FINAL_PRESENTATION-integrity.json`
-- `reports/submission/correction_evidence/BizGuard_AI_FINAL_PRESENTATION-layout.json`
-- `reports/submission/correction_evidence/BizGuard_AI_SUBMISSION-integrity.json`
-- `reports/submission/correction_evidence/BizGuard_AI_SUBMISSION-layout.json`
-- `reports/submission/correction_evidence/browser-captures.json`
-- `reports/submission/correction_evidence/checks.json`
-- `reports/submission/correction_evidence/docx-update.json`
-- `reports/submission/correction_evidence/frozen-preservation.json`
-- `reports/submission/correction_evidence/pptx-update.json`
-- `reports/submission/correction_evidence/presentation-checks.json`
-- `reports/submission/report_sections.json`
-- `reports/submission/slides.json`
-
-The private README was replaced in full. Runtime and ignored directories are outside the manifest.
+| `tests/test_transaction_analytics.py` | 4d139b5f8d9c763712a9b780bd08ba1a3d9b44d7167e80cc7bdec8031e058ef4 |

@@ -54,7 +54,12 @@ async function login(page, email) {
   }
   await page.getByLabel('Email Address').fill(email);
   await page.getByLabel('Password', {exact: true}).fill(password);
-  await page.getByRole('button', {name: 'Sign In to Business Inputs'}).click();
+  const next = new URL(page.url()).searchParams.get('next');
+  await page.getByRole('button', {name: next === 'insights' ? 'Sign In to Future Insights' : 'Sign In to Business Inputs'}).click();
+  if (next === 'insights') {
+    await page.getByRole('heading', {name: 'Future Insights', exact: true}).waitFor();
+    await clickWorkspacePage(page, 'Business inputs');
+  }
   await page.getByRole('heading', {name: 'Enter Business Financial & Operational Data'}).waitFor();
 }
 

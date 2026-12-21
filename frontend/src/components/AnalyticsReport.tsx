@@ -58,13 +58,13 @@ export function AnalyticsReport({ data, filters, onClose }: {
       <p>{count(m.transactions)} distinct transactions and {count(m.units).toLowerCase()} units.
         {' '}Reported revenue was <strong>{amount(m.revenue, currency)}</strong>.</p>
       {data.comparison && data.comparison.growth_percent !== null
-        ? <p>Revenue changed by {percent(m.growth_percent)} versus {periodText(data.comparison.previous)}.</p>
-        : <p>A comparable earlier period is unavailable for the selection.</p>}
+        ? <p>Recorded revenue changed by {percent(m.growth_percent)} versus {periodText(data.comparison.previous)}.</p>
+        : <p>A comparable earlier period is unavailable. Growth requires dated observations every day in both periods, valid same-currency revenue and positive prior revenue.</p>}
     </section>
     <section><h2>Revenue overview</h2>
       <dl className="analytics-report-filters">
         <div><dt>Total revenue</dt><dd>{amount(m.revenue, currency)}</dd></div>
-        <div><dt>Revenue growth</dt><dd>{percent(m.growth_percent)}</dd></div>
+        <div><dt>Recorded revenue change</dt><dd>{percent(m.growth_percent)}</dd></div>
         <div><dt>Average selling price</dt><dd>{amount(m.average_selling_price, currency)}</dd></div>
         {data.comparison && <><div><dt>Comparable current revenue</dt><dd>{amount(data.comparison.current_revenue, currency)}</dd></div>
           <div><dt>Previous period revenue</dt><dd>{amount(data.comparison.previous_revenue, currency)}</dd></div></>}
@@ -110,11 +110,12 @@ export function AnalyticsMethodology() {
       units on lines with valid revenue and nonzero quantity. It requires positive net units.</li>
     <li>Dates use YYYY-MM-DD or day/month/year. Weeks start Monday. Date bounds are inclusive. Empty dates are omitted from
       trends. Missing periods are left blank.</li>
-    <li>Growth compares with the immediately preceding period of equal length. Both periods need dated records within the
-      dataset span, complete revenue in the same currency, and a positive prior total for percentage growth.</li>
+    <li>Growth compares recorded revenue with the immediately preceding period of equal length. Both periods need
+      observations on every day within the selected scope, no undated matching rows, valid revenue in the same currency,
+      and a positive prior total for percentage growth. Daily observations alone cannot verify export completeness.</li>
     <li>Findings use visible revenue by product and region. Period changes of at least 10% are flagged. An unusual month
       differs by at least 50% from the prior three-month average. A repeated peak needs 24 months across two calendar
       years and a peak at least 20% above each year's monthly average. These monthly findings require full calendar
-      months within the date bounds, with recorded sales and usable revenue on every line.</li>
+      months within the date bounds, with observations on every calendar day, no undated matching rows and usable revenue on every line.</li>
   </ul>;
 }

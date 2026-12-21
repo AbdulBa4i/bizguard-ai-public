@@ -58,7 +58,9 @@ async function auth(t, email, pass = password, signup = true) {
   }
   await page.getByLabel('Email Address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(pass);
-  await page.getByRole('button', { name: signup ? /Create Account .* Open Business Inputs/i : /Sign In to Business Inputs/i }).click();
+  await page.getByRole('button', { name: signup ? 'Create Account & Open Business Recommendations' : 'Sign In to Business Recommendations' }).click();
+  await page.getByRole('heading', { name: 'Business Recommendations', exact: true }).waitFor();
+  await clickWorkspacePage(page, 'Business inputs');
   await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   return page;
 }

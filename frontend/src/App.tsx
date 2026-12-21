@@ -22,6 +22,7 @@ import { FutureInsights } from './pages/FutureInsights';
 import { BusinessAnalytics } from './pages/BusinessAnalytics';
 import { PredictiveAnalytics } from './pages/PredictiveAnalytics';
 import { BusinessRecommendations } from './pages/BusinessRecommendations';
+import { authDestination, isPrivatePage, readRoute, routeURL, type WorkspaceRoute } from './navigation';
 import './style.css';
 import './workspace.css';
 import './dashboard.css';
@@ -29,11 +30,9 @@ import './dashboard.css';
 const AUTH_CHANGE = 'bizguard:auth-changed';
 
 export function App() {
-  const [mode, setMode] = useState<'demonstration'|'research'>('demonstration');
-  const [activePage, setActivePage] = useState<ActivePage>(() => {
-    const view = new URLSearchParams(window.location.search).get('view');
-    return view === 'analytics' || view === 'forecast' || view === 'business-recommendations' || view === 'explanations' || view === 'executive-report' ? view : 'landing';
-  });
+  const [route, setRoute] = useState(() => readRoute(new URL(window.location.href)));
+  const routeRef = useRef(route);
+  const { page: activePage, mode } = route;
   const [account, setAccount] = useState<Account | null>(null);
   const isAuthenticated = account !== null;
   const [currentAnalysis, setCurrentAnalysis] = useState<AnalysisResult | null>(null);
@@ -50,6 +49,23 @@ export function App() {
   const channel = useRef<BroadcastChannel | null>(null);
   const expiryTimer = useRef<number | undefined>(undefined);
   const [accountBoundary, setAccountBoundary] = useState(0);
+  const main = useRef<HTMLElement>(null);
+  const lastFocusedRoute = useRef(route);
+
+  function updateRoute(next: WorkspaceRoute, action: 'push' | 'replace' | 'pop' = 'push') {
+    const previous = routeRef.current;
+    if (previous.page === next.page && previous.mode === next.mode && previous.next === next.next) return;
+    routeRef.current = next;
+    if (action !== 'pop') {
+      const url = routeURL(new URL(window.location.href), next);
+      if (url.href !== window.location.href) {
+        if (action === 'replace') window.history.replaceState(window.history.state, '', url);
+        else window.history.pushState(null, '', url);
+      }
+    }
+    setRoute(next);
+  }
+
   const applyAccount = (user: Account | null) => {
     ++requestNumber.current;
     window.clearTimeout(expiryTimer.current);
@@ -73,23 +89,37 @@ export function App() {
         setError('Could not load saved history: ' + (e as Error).message);
     }
   };
-  const synchronizeSession = async (invalidate = false, needsLogin = false) => {
+  const synchronizeSession = async (invalidate = false, needsLogin = false, explicitSignIn = false) => {
     if (signingOut.current) return;
     const generation = ++authGeneration.current;
     const hadAccount = accountId.current !== null;
     if (invalidate) {
       applyAccount(null);
-      if (hadAccount || needsLogin) setActivePage('login');
+      if (!explicitSignIn && (hadAccount || needsLogin)) {
+        const current = routeRef.current;
+        const next = needsLogin && isPrivatePage(current.page) ? current.page : undefined;
+        updateRoute({ page: 'login', mode: current.mode, next }, 'replace');
+      }
     }
     try {
       const user = await getCurrentUser();
       if (generation !== authGeneration.current) return;
       if ((user?.id ?? null) !== accountId.current) {
         applyAccount(user);
-        if (!user) setActivePage('login');
-        else setActivePage(page => invalidate || hadAccount || page === 'login' || page === 'signup' ? 'input' : page);
+        if (!user) {
+          const current = routeRef.current;
+          updateRoute({ page: 'login', mode: current.mode, next: isPrivatePage(current.page) ? current.page : current.next }, 'replace');
+        }
+        else {
+          const current = routeRef.current;
+          if (explicitSignIn || invalidate || hadAccount || current.page === 'login' || current.page === 'signup') {
+            const destination = current.next ?? (current.mode === 'research' ? 'landing' : 'input');
+            updateRoute({ page: destination, mode: destination === 'input' ? 'demonstration' : current.mode }, 'replace');
+          }
+        }
         if (user) void refreshHistory();
       }
+      if (!user && needsLogin) setError('Your session is unavailable. Please sign in again.');
       if (user) {
         window.clearTimeout(expiryTimer.current);
         expiryTimer.current = window.setTimeout(
@@ -123,6 +153,15 @@ export function App() {
     const onVisible = () => {
       if (document.visibilityState === 'visible') void synchronizeSession();
     };
+    const onPop = () => {
+      const next = readRoute(new URL(window.location.href));
+      if (next.mode !== routeRef.current.mode) {
+        ++requestNumber.current;
+        setCurrentAnalysis(null);
+        setBusy(false);
+      }
+      updateRoute(next, 'pop');
+    };
     if (typeof BroadcastChannel !== 'undefined') {
       try {
         channel.current = new BroadcastChannel(AUTH_CHANGE);
@@ -133,6 +172,7 @@ export function App() {
     }
     window.addEventListener('storage', storageChanged);
     window.addEventListener('focus', onVisible);
+    window.addEventListener('popstate', onPop);
     window.addEventListener(SESSION_REJECTED_EVENT, rejected);
     document.addEventListener('visibilitychange', onVisible);
     void synchronizeSession();
@@ -145,38 +185,43 @@ export function App() {
       channel.current = null;
       window.removeEventListener('storage', storageChanged);
       window.removeEventListener('focus', onVisible);
+      window.removeEventListener('popstate', onPop);
       window.removeEventListener(SESSION_REJECTED_EVENT, rejected);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, []);
 
   useEffect(() => {
-    const url = new URL(window.location.href);
-    if (activePage === 'analytics' || activePage === 'forecast' || activePage === 'business-recommendations' || activePage === 'explanations' || activePage === 'executive-report') {
-      url.searchParams.set('view', activePage);
-    } else if (['analytics', 'forecast', 'business-recommendations', 'explanations', 'executive-report'].includes(url.searchParams.get('view') ?? '')) {
-      url.searchParams.delete('view');
-    }
-    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
-  }, [activePage]);
+    const previous = lastFocusedRoute.current;
+    lastFocusedRoute.current = route;
+    if (previous.page === route.page && previous.mode === route.mode) return;
+    const heading = main.current?.querySelector<HTMLElement>('h1');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus();
+    } else main.current?.focus();
+  }, [route]);
 
   const navigate = (page: ActivePage) => {
-    if ((page === 'input' || page === 'insights' || page === 'analytics' || page === 'forecast' || page === 'business-recommendations' || page === 'explanations' || page === 'executive-report') && !isAuthenticated) {
-      setActivePage('login');
-      return;
+    const current = routeRef.current;
+    if (isPrivatePage(page) && !isAuthenticated) {
+      updateRoute({ page: 'login', mode: current.mode, next: page });
+    } else if (page === 'login' || page === 'signup') {
+      const next = isPrivatePage(current.page) ? current.page : current.next;
+      updateRoute({ page, mode: current.mode, next });
+    } else {
+      updateRoute({ page, mode: page === 'input' ? 'demonstration' : current.mode });
     }
-    setActivePage(page);
   };
 
   const handleSelectPreset = async (preset: BusinessInput) => {
-    setMode('demonstration');
     const number = ++requestNumber.current;
     setInputFormData(preset); setCurrentAnalysis(null); setError(''); setBusy(true);
     if (!isAuthenticated) {
       ++authGeneration.current;
       setGuestDemo(true);
     }
-    setActivePage('dashboard');
+    updateRoute({ page: 'dashboard', mode: 'demonstration' });
     try {
       const profile = PRESET_PROFILES.find(p => p.data.company_name === preset.company_name);
       const res = isAuthenticated ? await predictBusinessRisk(preset) : await getDemoAnalysis(profile!.id);
@@ -201,19 +246,19 @@ export function App() {
     finally { if (number === requestNumber.current) setBusy(false); }
   };
 
-  const handleSelectHistoryItem = (item: AnalysisResult) => {
+  const handleSelectHistoryItem = (item: AnalysisResult, page: ActivePage = 'dashboard') => {
     ++requestNumber.current;
     setBusy(false); setError('');
     setCurrentAnalysis(item);
     setInputFormData(item.inputs as BusinessInput);
-    setActivePage('dashboard');
+    updateRoute({ page, mode: 'demonstration' });
   };
 
   const handleLoginSuccess = async (preset?: BusinessInput) => {
     if (signingOut.current) return;
     if (preset) { await handleSelectPreset(preset); return; }
     notifyTabs();
-    await synchronizeSession(true, true);
+    await synchronizeSession(true, true, true);
   };
 
   const handleLogout = async () => {
@@ -221,13 +266,13 @@ export function App() {
     const signingOutAccount = accountId.current;
     if (!signingOutAccount) {
       applyAccount(null);
-      setActivePage('landing');
+      updateRoute({ page: 'landing', mode: 'demonstration' }, 'replace');
       return;
     }
     signingOut.current = true;
     ++authGeneration.current;
     applyAccount(null);
-    setActivePage('landing');
+    updateRoute({ page: 'landing', mode: 'demonstration' }, 'replace');
     let failure: string | undefined;
     try {
       await signOut(signingOutAccount);
@@ -253,14 +298,19 @@ export function App() {
       setBusy(false);
       setError('');
       setCurrentAnalysis(null);
-      setMode(next);
       if (next === 'demonstration' && accountId.current) void refreshHistory();
     }
-    navigate('landing');
+    updateRoute({ page: 'landing', mode: next });
   };
   const openDatasetInput = () => {
-    openMode('demonstration');
-    navigate('input');
+    if (mode !== 'demonstration') {
+      ++requestNumber.current;
+      setCurrentAnalysis(null);
+      setBusy(false);
+      setError('');
+      if (accountId.current) void refreshHistory();
+    }
+    updateRoute({ page: 'input', mode: 'demonstration' });
   };
 
   return (
@@ -271,7 +321,8 @@ export function App() {
         guest={mode==='demonstration'&&guestDemo} mode={mode} onLogout={handleLogout} openMode={openMode}/>
 
 
-      <main className="main-content" id="page-content" tabIndex={-1} key={accountBoundary}>
+      <main className="main-content" id="page-content" tabIndex={-1} key={accountBoundary} ref={main}>
+      {error && <div role="alert" className="error-banner">{error} <button onClick={() => setError('')}>Dismiss</button></div>}
       {activePage!=='insights'&&!analyticsPage&&!forecastPage&&!recommendationPage&&!explanationPage&&!executiveReportPage&&<div className="shell-frame mode-selector"><label htmlFor="data-mode">Active data mode</label>
         <select id="data-mode" value={mode} onChange={e=>openMode(e.target.value as typeof mode)}>
           <option value="demonstration">Synthetic Demonstration Mode</option>
@@ -293,31 +344,38 @@ export function App() {
           ? <BusinessRecommendations assessments={history} onManageDatasets={openDatasetInput} onOpenAssessment={id => {
             const saved = history.find(item => item.id === id);
             if (!saved) return;
-            setMode('demonstration');
-            handleSelectHistoryItem(saved);
-            setActivePage('shap');
+            handleSelectHistoryItem(saved, 'shap');
           }} />
           : <section className="page-wrapper analytics-workspace">
             <h1>Business Recommendations</h1>
             <p>Sign in to generate recommendations from your saved datasets.</p>
+            <button type="button" className="btn-primary" onClick={() => navigate('login')}>Sign In</button>
           </section>
         : forecastPage ? account
           ? <PredictiveAnalytics onManageDatasets={openDatasetInput} />
           : <section className="page-wrapper analytics-workspace">
             <h1>Predictive Analytics</h1>
             <p>Sign in to check forecast readiness for your saved transaction datasets.</p>
+            <button type="button" className="btn-primary" onClick={() => navigate('login')}>Sign In</button>
           </section>
         : analyticsPage ? account
           ? <BusinessAnalytics account={account.id} onManageDatasets={openDatasetInput} />
           : <section className="page-wrapper analytics-workspace">
             <h1>Business Analytics</h1>
             <p>Sign in to view analytics for your saved transaction datasets.</p>
+            <button type="button" className="btn-primary" onClick={() => navigate('login')}>Sign In</button>
           </section>
-        : activePage==='insights' ? <FutureInsights authenticated={isAuthenticated}/> : <>
+        : activePage==='insights' ? account ? <FutureInsights authenticated/> : <section className="page-wrapper">
+          <h1>Future Insights</h1><p>Sign in to manage your private monthly financial observations.</p>
+          <button type="button" className="btn-primary" onClick={() => navigate('login')}>Sign In</button>
+        </section>
+        : activePage==='input' && !account ? <section className="page-wrapper">
+          <h1>Business Inputs</h1><p>Sign in to analyze and save your business records.</p>
+          <button type="button" className="btn-primary" onClick={() => navigate('login')}>Sign In</button>
+        </section> : <>
         {!premiumDashboard && <div className="provenance-banner">{mode==='demonstration'?'Experiment A · Synthetic demonstration. Scores have no validated real-world interpretation.':'Experiment B · UCI Taiwanese Bankruptcy Prediction. Prospective early-warning performance remains unproven.'} {mode==='demonstration'&&guestDemo && 'Guest demo: sample profiles only; nothing is saved.'}</div>}
-        {error && <div role="alert" className="error-banner">{error} <button onClick={() => setError('')}>Dismiss</button></div>}
         {busy && <div role="status" className="provenance-banner">Running XGBoost and checking SHAP contributions…</div>}
-        {mode==='research'&&activePage!=='login'&&activePage!=='signup'&&<ResearchWorkspace authenticated={isAuthenticated} onSignIn={()=>setActivePage('login')}/>}
+        {mode==='research'&&activePage!=='login'&&activePage!=='signup'&&<ResearchWorkspace authenticated={isAuthenticated} onSignIn={()=>navigate('login')}/>}
         {mode==='demonstration'&&activePage === 'landing' && (
           <LandingPage
             setActivePage={navigate}
@@ -327,7 +385,7 @@ export function App() {
 
         {activePage === 'login' && (
           <Login
-            destination={mode === 'research' ? 'Research Workspace' : 'Business Inputs'}
+            destination={authDestination(route)}
             setActivePage={navigate}
             onLoginSuccess={handleLoginSuccess}
           />
@@ -335,7 +393,7 @@ export function App() {
 
         {activePage === 'signup' && (
           <Signup
-            destination={mode === 'research' ? 'Research Workspace' : 'Business Inputs'}
+            destination={authDestination(route)}
             setActivePage={navigate}
             onSignupSuccess={() => handleLoginSuccess()}
           />

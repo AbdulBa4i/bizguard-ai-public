@@ -53,16 +53,21 @@ class AuthSession(Base):
     expires_at = Column(Float, nullable=False)
 
 
-Base.metadata.create_all(bind=engine)
-# Additive migration: preserve legacy records without making them public.
-if "owner_id" not in {column["name"] for column in inspect(engine).get_columns("analysis_history")}:
-    with engine.begin() as connection:
-        connection.execute(text("ALTER TABLE analysis_history ADD COLUMN owner_id VARCHAR(64)"))
+def initialize_database(database_engine):
+    # Lock before inspecting so concurrent processes cannot both add a legacy column.
+    with database_engine.begin() as connection:
+        connection.exec_driver_sql("BEGIN IMMEDIATE")
+        Base.metadata.create_all(bind=connection, tables=[AnalysisRecord.__table__, User.__table__, AuthSession.__table__])
+        columns = {column["name"] for column in inspect(connection).get_columns("analysis_history")}
+        if "owner_id" not in columns:
+            connection.execute(text("ALTER TABLE analysis_history ADD COLUMN owner_id VARCHAR(64)"))
         connection.execute(text("CREATE INDEX IF NOT EXISTS ix_analysis_history_owner_id ON analysis_history(owner_id)"))
+        if "mode" not in columns:
+            connection.execute(text("ALTER TABLE analysis_history ADD COLUMN mode VARCHAR(16) NOT NULL DEFAULT 'demonstration'"))
+
+
+initialize_database(engine)
 os.chmod(DB_PATH, 0o600)
-if 'mode' not in {column['name'] for column in inspect(engine).get_columns('analysis_history')}:
-    with engine.begin() as connection:
-        connection.execute(text("ALTER TABLE analysis_history ADD COLUMN mode VARCHAR(16) NOT NULL DEFAULT 'demonstration'"))
 
 
 def save_analysis_record(analysis_dict: dict, owner_id: str, mode: str = 'demonstration'):

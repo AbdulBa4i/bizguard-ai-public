@@ -109,7 +109,7 @@ class MLService:
                 unit="%",
                 benchmark="≥ 8.0%",
                 status="healthy" if npm >= 8.0 else ("warning" if npm >= 0 else "danger"),
-                interpretation="Percentage of revenue remaining after all taxes and expenses."
+                interpretation="Reported net profit divided by revenue, with a USD 1 revenue floor in the model. At zero revenue, a financial margin is unavailable."
             ),
             KeyRatio(
                 name="Operating Margin",
@@ -118,7 +118,7 @@ class MLService:
                 unit="%",
                 benchmark="≥ 12.0%",
                 status="healthy" if op_margin >= 12.0 else ("warning" if op_margin >= 0 else "danger"),
-                interpretation="Core operational profitability before interest and taxes."
+                interpretation="Revenue less supplied operating expenses, divided by revenue floored at USD 1. At zero revenue, a financial margin is unavailable."
             ),
             KeyRatio(
                 name="Estimated Current Ratio",
@@ -238,17 +238,22 @@ class MLService:
         risk_reduction = round(orig_res.failure_probability_percent - sim_res.failure_probability_percent, 1)
         health_gain = sim_res.health_score - orig_res.health_score
         
-        takeaways = ["Sensitivity exercise only: assumes 80% of profit change reaches operating cash flow and 50% reaches working capital. No causal or accounting model is validated."]
-        if req.debt_change_percent < 0:
-            takeaways.append(f"Reducing debt by {abs(req.debt_change_percent)}% changes the modeled debt and liabilities; repayment funding is not modeled.")
-        if req.expense_change_percent < 0:
-            takeaways.append(f"Cutting OPEX by {abs(req.expense_change_percent)}% changes the modeled net profit margin to {(new_profit/max(new_rev,1.0))*100:.1f}%.")
-        if req.revenue_change_percent > 0:
-            takeaways.append(f"Boosting revenue by {req.revenue_change_percent}% changes model inputs under the stated assumptions.")
+        takeaways = [
+            "Sensitivity exercise only. Revenue and expense changes adjust reported profit dollar for dollar. "
+            "The model applies 80% of that profit change to operating cash flow and 50% to working capital.",
+        ]
+        if req.debt_change_percent:
+            takeaways.append("The simulated change in debt also changes total liabilities, with liabilities floored at zero. Repayment funding is outside the scenario.")
+        if req.expense_change_percent:
+            if new_rev > 0:
+                takeaways.append(f"Adjusted net profit margin is {100 * new_profit / new_rev:.1f}% of adjusted revenue.")
+            else:
+                takeaways.append("Adjusted net profit margin is unavailable at zero revenue.")
+        if req.revenue_change_percent:
+            takeaways.append(f"The scenario also shifts year-over-year sales growth by {req.revenue_change_percent * 0.5:+g} percentage points.")
         if req.cash_injection > 0:
-            takeaways.append(f"Injecting ${req.cash_injection:,.0f} fresh liquidity changes the modeled assets and liquidity proxies; financing source is not modeled.")
-        if not takeaways:
-            takeaways.append("Simulated profile tested against baseline model.")
+            takeaways.append("The hypothetical cash injection increases assets, working capital and the operating cash flow input by the same amount. "
+                             "This is a modeling assumption. The financing source and cash-flow classification require separate review.")
 
         return ScenarioSimulationResponse(
             original_risk_percent=orig_res.failure_probability_percent,

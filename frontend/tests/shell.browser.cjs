@@ -136,3 +136,43 @@ test('auth and demo boundaries keep the correct destinations and history control
   await toggle(page).click();
   assert.equal(await navigation(page).getByRole('button', { name: 'Future Insights' }).count(), 0);
 });
+
+test('private deep links restore after sign-in, history restores pages and focus, and session errors stay visible', { timeout: 45000 }, async t => {
+  const page = await open(t);
+  await page.route('**/api/auth/me', route => route.fulfill({status: 503, body: '{}'}));
+  await page.goto('/?view=analytics');
+  await page.getByRole('alert').getByText('Could not restore your session. Please try signing in.').waitFor();
+  await page.getByRole('button', {name: 'Dismiss', exact: true}).click();
+  assert.equal(await page.getByRole('alert').count(), 0);
+  await page.unroute('**/api/auth/me');
+  await page.getByRole('main').getByRole('button', {name: 'Sign In', exact: true}).click();
+  await page.getByRole('button', {name: 'Sign In to Business Analytics'}).waitFor();
+  await page.reload();
+  await page.getByRole('button', {name: 'Sign In to Business Analytics'}).waitFor();
+  await page.getByRole('button', {name: 'Create Account', exact: true}).click();
+  await page.getByLabel('Full Name').fill('Navigation test fixture');
+  await page.getByLabel('Email Address').fill('navigation@fixture.test');
+  await page.getByLabel('Password', {exact: true}).fill('Navigation-test-fixture!');
+  await page.getByRole('button', {name: 'Create Account & Open Business Analytics'}).click();
+  await page.getByRole('heading', {name: 'Business Analytics', exact: true}).waitFor();
+  assert.match(page.url(), /\?view=analytics$/);
+  assert.ok(await page.getByRole('heading', {name: 'Business Analytics', exact: true})
+    .evaluate(heading => heading === document.activeElement));
+  await clickWorkspacePage(page, 'Predictive Analytics');
+  await page.getByRole('heading', {name: 'Predictive Analytics', exact: true}).waitFor();
+  await clickWorkspacePage(page, 'Future Insights');
+  await page.getByRole('heading', {name: 'Future Insights', exact: true}).waitFor();
+  await page.goBack();
+  await page.getByRole('heading', {name: 'Predictive Analytics', exact: true}).waitFor();
+  await page.goBack();
+  await page.getByRole('heading', {name: 'Business Analytics', exact: true}).waitFor();
+  await page.goForward();
+  await page.getByRole('heading', {name: 'Predictive Analytics', exact: true}).waitFor();
+  await page.goForward();
+  await page.getByRole('heading', {name: 'Future Insights', exact: true}).waitFor();
+  await page.getByRole('button', {name: 'Sign Out', exact: true}).click();
+  await page.getByRole('heading', {name: 'Business financial risk assessment'}).waitFor();
+  await page.goBack();
+  await page.getByRole('main').getByRole('button', {name: 'Sign In', exact: true}).waitFor();
+  assert.equal(await page.getByRole('button', {name: 'Train and save forecast'}).count(), 0);
+});

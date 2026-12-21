@@ -1,0 +1,50 @@
+name: BizGuard verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Standard hosted runners are free for public repositories.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bizguard-ai-future-insights
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: bizguard-ai-future-insights
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install and verify backend dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Backend regression (training excluded)
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/bizguard-matplotlib
+        run: python tests/run_nontraining.py
+      - name: Install locked frontend dependencies
+        working-directory: bizguard-ai-future-insights/frontend
+        run: npm ci
+      - name: Frontend tests and production build
+        working-directory: bizguard-ai-future-insights/frontend
+        run: |
+          npm test
+          npm run build

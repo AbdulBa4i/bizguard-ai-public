@@ -146,7 +146,8 @@ export function ForecastEvaluation({ result }: { result: ForecastResult }) {
           </tr>)}</tbody>
         </table>
       </div>
-      <p>Final holdout for <strong>{METHODS[evaluation.method]}</strong> used {tested.length} periods from {split.holdout_start} to {split.holdout_end}.</p>
+      <p>Final holdout for <strong>{METHODS[evaluation.method]}</strong> used {tested.length} periods.
+        First period starts {split.holdout_start}. Last period starts {split.holdout_end}.</p>
       <div className="table-scroll" role="region" aria-label="Final holdout metrics" tabIndex={0}>
         <table className="data-table analytics-data-table">
           <thead><tr><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">MAPE (positive actuals)</th></tr></thead>
@@ -202,8 +203,8 @@ export function ForecastSummary({ result }: { result: ForecastResult }) {
         {insight.weekday !== undefined && <p>{weekdays[insight.weekday]} had the highest historical average in both four-week blocks.</p>}
         <p>{number(insight.observed, unit)} observed, {number(insight.projected, unit)} projected
           {insight.percent === null ? '.' : ' (' + number(insight.percent) + '% change).'}</p>
-        <p className="analytics-muted">Observed periods {insight.prior_start} to {insight.prior_end}. Forecast periods
-          {' '}{insight.forecast_start} to {insight.forecast_end}.</p>
+        <p className="analytics-muted">Observed period starts {insight.prior_start} through {insight.prior_end}.
+          {' '}Forecast period starts {insight.forecast_start} through {insight.forecast_end}.</p>
         <p>{insight.weekday === undefined ? 'Review inventory or staffing against the projected level.'
           : 'Compare the historical peak with the projected weekday value before changing schedules.'}</p>
       </li>)}</ul>

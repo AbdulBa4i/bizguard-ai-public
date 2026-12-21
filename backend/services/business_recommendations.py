@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from services.sales_forecast import MODEL_LABELS
+from services.forecast_series import period_end_text
 from services.transaction_analytics import DAY, change_percent, decimal_text, period, summarize
 
 OBSERVED_LIMIT = "These records describe observed sales. They do not establish the cause of the change."
@@ -214,8 +215,9 @@ def observed_cards(lines, days):
 def forecast_cards(result, earlier, today):
     version, evaluation = result["version"], result["evaluation"]
     projection = result["insights"][0]
-    dates = {"start": projection["forecast_start"], "end": projection["forecast_end"]}
-    prior_dates = {"start": projection["prior_start"], "end": projection["prior_end"]}
+    grain = result["source"]["grain"]
+    dates = {"start": projection["forecast_start"], "end": period_end_text(projection["forecast_end"], grain)}
+    prior_dates = {"start": projection["prior_start"], "end": period_end_text(projection["prior_end"], grain)}
     historical = date.fromisoformat(dates["end"]) < today
     target = version["target"]
     unit = (result["source"]["currency"] or "source units") if target == "revenue" else (

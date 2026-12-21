@@ -1,4 +1,5 @@
 import unittest
+from calendar import monthrange
 from datetime import date
 from decimal import Decimal
 
@@ -95,13 +96,15 @@ class TransactionAnalyticsTests(unittest.TestCase):
         self.assertIsNone(summarize(data, start=date(2026, 1, 2), end=date(2026, 1, 2))["comparison"])
 
     def test_findings_require_calendar_coverage_and_available_prior_revenue(self):
-        def calendar(years):
+        def calendar(years, complete):
             return [
-                line(f"{year}-{month}", f"{year}-{month:02d}-01", "A", 1, 350 if month == 12 else 100)
+                line(f"{year}-{month}-{day}", f"{year}-{month:02d}-{day:02d}", "A", 1,
+                     (350 if month == 12 else 100) if day == 1 else 0)
                 for year in years for month in range(1, 13)
-            ] + [line("end", f"{years[-1]}-12-31", "A", 1, 0)]
+                for day in (range(1, monthrange(year, month)[1] + 1) if complete else (1,))
+            ]
 
-        rows = normalize_records(calendar([2024, 2025]))
+        rows = normalize_records(calendar([2024, 2025], True))
         findings = {item["finding"]: item for item in summarize(rows)["insights"]}
         self.assertEqual(findings["Unusual monthly revenue movement"]["value"], "250")
         recurring = findings["The same month led revenue in two consecutive years"]
@@ -111,3 +114,26 @@ class TransactionAnalyticsTests(unittest.TestCase):
         self.assertFalse(any("consecutive years" in item["finding"] for item in one_year["insights"]))
         partial = summarize(rows, start=date(2025, 8, 1), end=date(2025, 12, 30))
         self.assertFalse(any("Unusual" in item["finding"] for item in partial["insights"]))
+        sparse = summarize(normalize_records(calendar([2024, 2025], False)),
+                           start=date(2024, 1, 1), end=date(2025, 12, 31))
+        self.assertFalse(any("Unusual" in item["finding"] or "consecutive years" in item["finding"]
+                             for item in sparse["insights"]))
+
+    def test_growth_requires_every_day_in_both_selected_windows(self):
+        rows = [
+            line("1", "2026-01-01", "A", 1, "100 USD"),
+            line("2", "2026-01-14", "A", 1, "200 USD"),
+        ]
+        start, end = date(2026, 1, 8), date(2026, 1, 14)
+        sparse = summarize(normalize_records(rows), start, end)
+        self.assertEqual(sparse["metrics"]["revenue"], "200")
+        self.assertIsNone(sparse["comparison"])
+        self.assertIsNone(sparse["metrics"]["growth_percent"])
+        self.assertFalse(any(item["finding"] in ("Revenue rose", "Revenue fell") for item in sparse["insights"]))
+
+        complete = rows + [line(str(day + 2), f"2026-01-{day:02d}", "A", 0, "0 USD") for day in range(2, 14)]
+        self.assertEqual(summarize(normalize_records(complete), start, end)["metrics"]["growth_percent"], "100")
+        undated = complete + [line("unknown", "", "A", 1, "10 USD")]
+        self.assertIsNone(summarize(normalize_records(undated), start, end)["comparison"])
+        filtered = rows + [line(str(day + 2), f"2026-01-{day:02d}", "B", 0, "0 USD") for day in range(2, 14)]
+        self.assertIsNone(summarize(normalize_records(filtered), start, end, product="A")["comparison"])
